@@ -1,0 +1,283 @@
+/* Apple-inspired Frosted Glassmorphism with solid fallbacks */
+.anshe-glass-light {
+  background-color: rgba(250, 248, 242, 0.94);
+  border: 1px solid rgba(37, 39, 33, 0.1);
+  box-shadow:
+    0 12px 36px -12px rgba(37, 39, 33, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+@supports ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
+  .anshe-glass-light {
+    background-color: rgba(250, 248, 242, 0.76);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+  }
+}
+
+.anshe-glass-dark {
+  background-color: rgba(37, 39, 33, 0.92);
+  border: 1px solid rgba(241, 235, 221, 0.14);
+  box-shadow:
+    0 18px 44px -16px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(250, 248, 242, 0.12);
+}
+
+@supports ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
+  .anshe-glass-dark {
+    background-color: rgba(37, 39, 33, 0.74);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+  }
+}
+
+/* Safe surface over active WebGL canvas (avoids backdrop-filter software-WebGL stalls) */
+.anshe-canvas-hud {
+  background-color: rgba(250, 248, 242, 0.9);
+  border: 1px solid rgba(37, 39, 33, 0.12);
+  box-shadow: 0 14px 34px -14px rgba(37, 39, 33, 0.18);
+}
+
+.anshe-canvas-hud-dark {
+  background-color: rgba(37, 39, 33, 0.86);
+  border: 1px solid rgba(241, 235, 221, 0.16);
+  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.36);
+}
+
+/* Tactile button interactions */
+.anshe-btn {
+  transition:
+    transform 180ms var(--ease-settle),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.anshe-btn:hover:not(:disabled) {
+  transform: translateY(-1px) scale(1.015);
+}
+
+.anshe-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.975);
+}
+
+.anshe-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Subtle editorial link underline */
+.anshe-nav-link {
+  position: relative;
+}
+
+.anshe-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 220ms var(--ease-settle);
+}
+
+.anshe-nav-link:hover::after,
+.anshe-nav-link[data-active='true']::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Custom dual-range slider thumb */
+.anshe-range-input {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.anshe-range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: var(--anshe-olive);
+  border: 2px solid var(--anshe-ivory);
+  box-shadow: 0 2px 6px rgba(37, 39, 33, 0.28);
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+.anshe-range-input::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.anshe-range-input::-moz-range-thumb {
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: var(--anshe-olive);
+  border: 2px solid var(--anshe-ivory);
+  box-shadow: 0 2px 6px rgba(37, 39, 33, 0.28);
+  cursor: pointer;
+}
+
+/* Safe area spacing for mobile bottom sheets & sticky bars */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* CSS Showroom fallback keyframes */
+@keyframes ansheSnowDrift {
+  0% {
+    transform: translate3d(0, -8%, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(18px, 108%, 0);
+    opacity: 0;
+  }
+}
+
+.anshe-fallback-flake {
+  animation: ansheSnowDrift var(--flake-duration, 9s) linear infinite;
+  animation-delay: var(--flake-delay, 0s);
+}
+
+/* Global 3D Depth & Inspection Utilities */
+.anshe-3d-scene {
+  perspective: 1400px;
+}
+
+.anshe-3d-preserve {
+  transform-style: preserve-3d;
+}
+
+.anshe-tilt-surface {
+  transition: transform 240ms var(--ease-settle), box-shadow 260ms ease;
+  will-change: transform;
+}
+
+.anshe-specular-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--tilt-opacity, 0);
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    circle 260px at var(--tilt-glare-x, 50%) var(--tilt-glare-y, 50%),
+    rgba(250, 248, 242, 0.28) 0%,
+    rgba(180, 154, 117, 0.1) 36%,
+    transparent 70%
+  );
+}
+
+/* 3D Hinged Shopping Bag Drawer */
+@keyframes ansheHingeOpen {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) translateX(72px) rotateY(-14deg) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) translateX(0) rotateY(0deg) scale(1);
+  }
+}
+
+.anshe-bag-hinge {
+  transform-origin: right center;
+  animation: ansheHingeOpen 380ms var(--ease-settle) forwards;
+}
+
+/* 3D Receipt Card Flip */
+.anshe-receipt-inner {
+  transform-style: preserve-3d;
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anshe-receipt-inner[data-flipped='true'] {
+  transform: rotateY(180deg);
+}
+
+.anshe-receipt-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.anshe-receipt-back {
+  transform: rotateY(180deg);
+}
+
+/* Tactile Acoustic & Haptic Visual Feedback Sync */
+@keyframes ansheWavePulse {
+  0%,
+  100% {
+    transform: scaleY(0.42);
+  }
+  45% {
+    transform: scaleY(1);
+  }
+}
+
+.anshe-sound-bar {
+  transform-origin: center bottom;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.anshe-sound-bar[data-pulsing='true'] {
+  animation: ansheWavePulse 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ansheGlassRipple {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+.anshe-tactile-ring {
+  position: relative;
+}
+
+.anshe-tactile-ring::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 1.5px solid rgba(101, 116, 81, 0.5);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.anshe-tactile-ring:active::after,
+.anshe-tactile-ring[data-ripple='true']::after {
+  animation: ansheGlassRipple 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anshe-tilt-surface,
+  .anshe-bag-hinge,
+  .anshe-receipt-inner,
+  .anshe-sound-bar,
+  .anshe-tactile-ring::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
