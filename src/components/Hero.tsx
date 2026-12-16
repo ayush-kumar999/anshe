@@ -1,10 +1,9 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { MallDepartmentFilter } from '../data/products';
 import { WINTER_EDITIONS, WinterEdition } from '../data/editions';
 import { useStore } from '../context/StoreContext';
-import { ErrorBoundary } from './ErrorBoundary';
-import { OraScrollCanvas } from './OraScrollCanvas';
+import { HeroApparelStage } from './ApparelMotionStage';
 
 interface HeroProps {
   activeEdition: WinterEdition;
@@ -12,6 +11,13 @@ interface HeroProps {
   onExploreCatalog?: (dept: MallDepartmentFilter) => void;
   scrollProgress: number;
 }
+
+const HERO_EDITION_PRODUCT_IDS = [
+  'men-01', // Arctic Down Puffer
+  'men-02', // Matte Leather Biker Jacket
+  'women-05', // Oversized Winter Hoodie
+  'women-01', // Belted Virgin Wool Wrap Coat
+];
 
 export function Hero({
   activeEdition,
@@ -21,16 +27,28 @@ export function Hero({
 }: HeroProps) {
   const { navigateTo, products, playSound, triggerHaptic } = useStore();
 
+  const heroProducts = useMemo(() => {
+    const resolved = HERO_EDITION_PRODUCT_IDS.map((id) =>
+      products.find((p) => p.id === id),
+    ).filter((p): p is NonNullable<typeof p> => Boolean(p));
+    return resolved.length > 0 ? resolved : products.slice(0, 4);
+  }, [products]);
+
+  const activeSlotIndex = Math.max(
+    0,
+    WINTER_EDITIONS.findIndex((e) => e.id === activeEdition.id),
+  );
+
   return (
     <section
       className="relative w-full min-h-[100dvh] bg-[#070709] text-[#F4F2ED] overflow-hidden flex items-center"
-      aria-label="ANSHE Winter Atelier Hero Showcase"
+      aria-label="ANSHE Winter Apparel Showcase Hero"
     >
       {/* Dynamic Edition Ambient Radial Lighting */}
       <div
         className="pointer-events-none absolute inset-0 transition-all duration-700"
         style={{
-          background: `radial-gradient(circle at 72% 44%, ${activeEdition.glowRgba} 0%, ${activeEdition.secondaryGlowRgba} 36%, rgba(7, 7, 9, 0.98) 74%)`,
+          background: `radial-gradient(circle at 74% 44%, ${activeEdition.glowRgba} 0%, ${activeEdition.secondaryGlowRgba} 36%, rgba(7, 7, 9, 0.98) 74%)`,
         }}
         aria-hidden="true"
       />
@@ -46,29 +64,9 @@ export function Hero({
         aria-hidden="true"
       />
 
-      {/* Scroll-Coupled 3D Interactive Monolith */}
-      <div className="pointer-events-none absolute inset-0 lg:left-[36%] z-0">
-        <ErrorBoundary
-          fallback={
-            <div className="w-full h-full flex items-center justify-center opacity-40">
-              <div
-                className="w-64 h-64 rounded-full border"
-                style={{ borderColor: activeEdition.accentHex }}
-              />
-            </div>
-          }
-        >
-          <OraScrollCanvas
-            edition={activeEdition}
-            scrollProgress={scrollProgress}
-            variant="hero"
-          />
-        </ErrorBoundary>
-      </div>
-
-      {/* Foreground Editorial Typography + Controls */}
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-24 pb-16 sm:pt-28 sm:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-        <div className="lg:col-span-8 space-y-6">
+      {/* Foreground Split Composition: Editorial Copy Left + Floating Real Apparel Stage Right */}
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-24 pb-14 sm:pt-28 sm:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div className="lg:col-span-7 space-y-6">
           <p
             className="font-tech-mono text-[11px] sm:text-xs tracking-[0.22em] uppercase transition-colors duration-500"
             style={{ color: activeEdition.accentHex }}
@@ -78,7 +76,7 @@ export function Hero({
 
           <h1
             className="font-brutalist font-extrabold uppercase tracking-[-0.035em] leading-[0.9] text-[#F4F2ED]"
-            style={{ fontSize: 'clamp(2.55rem, 6.6vw, 5.9rem)' }}
+            style={{ fontSize: 'clamp(2.5rem, 6.2vw, 5.5rem)' }}
           >
             ARCHITECTURAL
             <br />
@@ -86,20 +84,20 @@ export function Hero({
           </h1>
 
           <p className="text-sm sm:text-base text-[#F4F2ED]/75 max-w-xl leading-relaxed">
-            Scroll-driven outerwear, 480GSM brushed fleece, fine merino knitwear,
-            and steel horology across {products.length} tailored winter designs—calibrated
-            to move effortlessly with light and temperature.
+            Scroll-driven outerwear, 480GSM brushed fleece, virgin wool coats,
+            and alpine knitwear across {products.length} tailored winter pieces—gliding
+            into focus with live colourways and instant sizing.
           </p>
 
-          {/* Interactive Edition Theme Pills (Switch Active 3D Lighting & Accent Live) */}
+          {/* Interactive Garment Lighting & Silhouette Switcher */}
           <div className="space-y-2 pt-1">
             <p className="font-tech-mono text-[10px] tracking-[0.18em] uppercase text-[#F4F2ED]/50">
-              Active Edition Light &amp; Material Study
+              Active Silhouette &amp; Studio Lighting
             </p>
             <div
               className="flex flex-wrap items-center gap-2"
               role="radiogroup"
-              aria-label="Select hero lighting edition"
+              aria-label="Select featured hero garment silhouette"
             >
               {WINTER_EDITIONS.map((ed, idx) => {
                 const active = ed.id === activeEdition.id;
@@ -147,7 +145,7 @@ export function Hero({
               className="anshe-btn anshe-tactile-ring min-h-[46px] px-7 rounded-full text-[#070709] text-xs font-bold tracking-[0.14em] uppercase inline-flex items-center gap-2 cursor-pointer transition-colors"
               style={{ backgroundColor: activeEdition.accentHex }}
             >
-              <span>Explore All {products.length} Pieces</span>
+              <span>Explore Apparel Scroll</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
@@ -169,36 +167,31 @@ export function Hero({
                 </button>
               ))}
             </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                navigateTo('home', { scrollToId: 'scroll-showcase-section' })
+              }
+              className="anshe-btn anshe-tactile-ring min-h-[44px] px-4 rounded-full border border-white/15 bg-[#0B0B0F]/85 hover:border-white/40 text-[#F4F2ED]/85 text-xs font-medium tracking-[0.12em] uppercase inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>Scroll</span>
+              <ArrowDown className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
 
-        {/* Right Bottom Optical HUD Readout & Scroll Narrative Trigger (No backdrop-filter over WebGL) */}
-        <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-end gap-4">
-          <div
-            className="anshe-canvas-hud-dark rounded-2xl px-4 py-3.5 max-w-xs transition-colors duration-500"
-            style={{ borderColor: `${activeEdition.accentHex}40` }}
-          >
-            <p
-              className="font-tech-mono text-[10px] tracking-[0.18em] uppercase"
-              style={{ color: activeEdition.accentHex }}
-            >
-              {activeEdition.index} · {activeEdition.name}
-            </p>
-            <p className="text-xs text-[#F4F2ED]/85 mt-1">
-              {activeEdition.subtitle}
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() =>
-              navigateTo('home', { scrollToId: 'scroll-showcase-section' })
-            }
-            className="anshe-btn anshe-tactile-ring min-h-[44px] px-5 rounded-full border border-white/20 bg-[#0B0B0F]/85 hover:border-white/45 text-[#F4F2ED] text-xs font-medium tracking-[0.12em] uppercase inline-flex items-center gap-2 cursor-pointer"
-          >
-            <span>Scroll to Explore</span>
-            <ArrowDown className="w-3.5 h-3.5" />
-          </button>
+        {/* Right Column: Interactive Floating Real Apparel Showcase */}
+        <div className="lg:col-span-5">
+          <HeroApparelStage
+            products={heroProducts}
+            activeSlotIndex={activeSlotIndex}
+            onSelectSlot={(slotIdx) => {
+              const matched = WINTER_EDITIONS[slotIdx];
+              if (matched) onSelectEdition(matched);
+            }}
+            scrollProgress={scrollProgress}
+          />
         </div>
       </div>
     </section>
