@@ -180,7 +180,27 @@ export function ProductDetail() {
         !sameDeptAndCat.includes(p) &&
         !sameDept.includes(p),
     );
-    return [...sameDeptAndCat, ...sameDept, ...others].slice(0, 4);
+    const pool = [...sameDeptAndCat, ...sameDept, ...others];
+    const picked: typeof pool = [];
+    const seenImages = new Set<string>([product.primaryImage]);
+    const seenSubs = new Set<string>();
+
+    for (const cand of pool) {
+      if (picked.length >= 4) break;
+      if (!seenImages.has(cand.primaryImage) && !seenSubs.has(cand.subcategory)) {
+        picked.push(cand);
+        seenImages.add(cand.primaryImage);
+        seenSubs.add(cand.subcategory);
+      }
+    }
+    for (const cand of pool) {
+      if (picked.length >= 4) break;
+      if (!picked.includes(cand) && !seenImages.has(cand.primaryImage)) {
+        picked.push(cand);
+        seenImages.add(cand.primaryImage);
+      }
+    }
+    return picked.length > 0 ? picked : pool.slice(0, 4);
   }, [products, product]);
 
   useScrollDepth(relatedRef, { selector: '[data-depth-card]', deps: [product.id] });
