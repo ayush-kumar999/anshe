@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { ArrowRight, CheckCircle2, X } from 'lucide-react';
+import { ArrowRight, ArrowUp, CheckCircle2, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { useScrollDepth } from '../hooks/useScrollDepth';
 
@@ -93,42 +93,66 @@ export function Footer() {
     setEmail('');
   };
 
+  const handleScrollTop = () => {
+    playSound('dialSelect', { step: 5 });
+    triggerHaptic('selection');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <footer
       ref={footerRef}
-      className="bg-[#FAF8F2] border-t border-[#252721]/12 text-[#252721]"
+      className="relative bg-[#070709] border-t border-white/10 text-[#F4F2ED] overflow-hidden"
     >
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-18">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#252721]/10 anshe-3d-scene">
+      {/* Subtle architectural ambient rim glow */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-72"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 100%, rgba(180, 154, 117, 0.14) 0%, rgba(14, 165, 233, 0.06) 45%, transparent 78%)',
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 pt-16 sm:pt-20 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10 anshe-3d-scene">
           {/* Brand Column */}
           <div className="md:col-span-4 space-y-4" data-depth-card>
             <button
               type="button"
               onClick={() => navigateTo('home')}
-              className="font-editorial text-3xl font-semibold tracking-[0.22em] text-[#252721] cursor-pointer"
+              className="font-editorial text-3xl font-semibold tracking-[0.22em] text-[#FAF8F2] cursor-pointer"
             >
               ANSHE
             </button>
-            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#657451]">
+            <p className="font-tech-mono text-[11px] tracking-[0.2em] uppercase text-[#B49A75]">
               BEYOND THE SEASON.
             </p>
-            <p className="text-sm text-[#252721]/70 max-w-xs leading-relaxed">
-              Elevated winter essentials and architectural streetwear silhouettes
-              engineered for colder days.
+            <p className="text-sm text-[#F1EBDD]/70 max-w-xs leading-relaxed">
+              Elevated winter essentials, optical glass-inspired tailoring, and
+              architectural silhouettes engineered for colder days.
             </p>
+            <button
+              type="button"
+              onClick={handleScrollTop}
+              className="anshe-btn anshe-tactile-ring min-h-[40px] px-4 rounded-full border border-white/20 hover:border-[#B49A75] text-[11px] font-semibold tracking-[0.14em] uppercase text-[#FAF8F2] inline-flex items-center gap-2 cursor-pointer"
+            >
+              <span>Return to Top</span>
+              <ArrowUp className="w-3.5 h-3.5" />
+            </button>
           </div>
 
-          {/* Shop Links */}
+          {/* Departments */}
           <div className="md:col-span-2 space-y-3" data-depth-card>
-            <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#252721]/55">
+            <h3 className="font-tech-mono text-[11px] tracking-[0.16em] uppercase text-[#FAF8F2]/50">
               Departments
             </h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-sm text-[#F1EBDD]/80">
               <li>
                 <button
                   type="button"
                   onClick={() => navigateTo('shop', { resetFilters: true })}
-                  className="hover:text-[#657451] transition-colors cursor-pointer"
+                  className="hover:text-[#B49A75] transition-colors cursor-pointer"
                 >
                   All Collection
                 </button>
@@ -139,7 +163,7 @@ export function Footer() {
                   onClick={() =>
                     navigateTo('shop', { presetDepartment: 'Men' })
                   }
-                  className="hover:text-[#657451] transition-colors cursor-pointer"
+                  className="hover:text-[#B49A75] transition-colors cursor-pointer"
                 >
                   Men
                 </button>
@@ -150,7 +174,7 @@ export function Footer() {
                   onClick={() =>
                     navigateTo('shop', { presetDepartment: 'Women' })
                   }
-                  className="hover:text-[#657451] transition-colors cursor-pointer"
+                  className="hover:text-[#B49A75] transition-colors cursor-pointer"
                 >
                   Women
                 </button>
@@ -161,7 +185,7 @@ export function Footer() {
                   onClick={() =>
                     navigateTo('shop', { presetDepartment: 'Kids' })
                   }
-                  className="hover:text-[#657451] transition-colors cursor-pointer"
+                  className="hover:text-[#B49A75] transition-colors cursor-pointer"
                 >
                   Kids
                 </button>
@@ -172,7 +196,7 @@ export function Footer() {
                   onClick={() =>
                     navigateTo('shop', { presetCategory: 'Winter Essentials' })
                   }
-                  className="hover:text-[#657451] transition-colors cursor-pointer"
+                  className="hover:text-[#B49A75] transition-colors cursor-pointer"
                 >
                   Winter Essentials
                 </button>
@@ -180,19 +204,19 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Collections & Categories */}
+          {/* Categories */}
           <div className="md:col-span-2 space-y-3" data-depth-card>
-            <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#252721]/55">
-              Categories
+            <h3 className="font-tech-mono text-[11px] tracking-[0.16em] uppercase text-[#FAF8F2]/50">
+              Archive
             </h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-sm text-[#F1EBDD]/80">
               <li>
                 <button
                   type="button"
                   onClick={() =>
                     navigateTo('shop', { presetCategory: 'Jackets & Coats' })
                   }
-                  className="hover:text-[#657451] transition-colors cursor-pointer"
+                  className="hover:text-[#B49A75] transition-colors cursor-pointer"
                 >
                   Jackets &amp; Coats
                 </button>
@@ -203,7 +227,7 @@ export function Footer() {
                   onClick={() =>
                     navigateTo('shop', { presetCategory: 'Shoes & Winter Boots' })
                   }
-                  className="hover:text-[#657451] transition-colors cursor-pointer"
+                  className="hover:text-[#B49A75] transition-colors cursor-pointer"
                 >
                   Shoes &amp; Winter Boots
                 </button>
@@ -214,7 +238,7 @@ export function Footer() {
                   onClick={() =>
                     navigateTo('shop', { presetCategory: 'Watches' })
                   }
-                  className="hover:text-[#657451] transition-colors cursor-pointer"
+                  className="hover:text-[#B49A75] transition-colors cursor-pointer"
                 >
                   Watches
                 </button>
@@ -227,22 +251,9 @@ export function Footer() {
                       presetCategory: 'Mufflers, Beanies & Gloves',
                     })
                   }
-                  className="hover:text-[#657451] transition-colors cursor-pointer"
+                  className="hover:text-[#B49A75] transition-colors cursor-pointer"
                 >
-                  Mufflers, Beanies &amp; Gloves
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() =>
-                    navigateTo('shop', {
-                      presetCategory: 'Bags, Belts & Winter Care',
-                    })
-                  }
-                  className="hover:text-[#657451] transition-colors cursor-pointer"
-                >
-                  Bags, Belts &amp; Care
+                  Mufflers &amp; Gloves
                 </button>
               </li>
               <li>
@@ -251,21 +262,22 @@ export function Footer() {
                   onClick={() =>
                     navigateTo('home', { scrollToId: 'lookbook-section' })
                   }
-                  className="hover:text-[#657451] transition-colors cursor-pointer"
+                  className="hover:text-[#B49A75] transition-colors cursor-pointer"
                 >
-                  Winter Lookbook
+                  Campaign Lookbook
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* Newsletter */}
+          {/* Newsletter / Private Dispatch */}
           <div className="md:col-span-4 space-y-3" data-depth-card>
-            <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#252721]/55">
-              Seasonal Dispatch
+            <h3 className="font-tech-mono text-[11px] tracking-[0.16em] uppercase text-[#FAF8F2]/50">
+              Atelier Inquiry &amp; Dispatch
             </h3>
-            <p className="text-sm text-[#252721]/75">
-              Receive winter capsule notes and private lookbook previews.
+            <p className="text-sm text-[#F1EBDD]/75">
+              Receive winter capsule notes, optical spec releases, and private
+              lookbook previews.
             </p>
             <form onSubmit={handleSubscribe} noValidate className="space-y-2">
               <div className="flex items-center gap-2">
@@ -278,25 +290,25 @@ export function Footer() {
                   }}
                   placeholder="Enter your email"
                   aria-label="Newsletter email address"
-                  className="flex-1 h-11 px-4 rounded-full bg-[#F1EBDD] border border-[#252721]/14 text-sm text-[#252721] placeholder:text-[#252721]/45"
+                  className="flex-1 min-w-0 h-11 px-4 rounded-full bg-white/[0.06] border border-white/15 text-sm text-[#FAF8F2] placeholder:text-[#FAF8F2]/40 focus:border-[#B49A75]"
                 />
                 <button
                   type="submit"
                   aria-label="Subscribe to newsletter"
-                  className="anshe-btn anshe-tactile-ring h-11 px-5 rounded-full bg-[#657451] hover:bg-[#414C35] text-[#FAF8F2] text-xs font-semibold tracking-[0.12em] uppercase inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                  className="anshe-btn anshe-tactile-ring h-11 px-5 rounded-full bg-[#FAF8F2] hover:bg-[#B49A75] text-[#0A0A0C] text-xs font-bold tracking-[0.12em] uppercase inline-flex items-center gap-1.5 cursor-pointer shrink-0"
                 >
                   <span>Join</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
               {emailError && (
-                <p role="alert" className="text-xs text-[#8B4D3E]">
+                <p role="alert" className="text-xs text-[#FCA5A5]">
                   {emailError}
                 </p>
               )}
               {subscribedEmail && (
-                <div className="flex items-start gap-2 text-xs text-[#414C35] bg-[#F1EBDD] border border-[#657451]/30 rounded-xl p-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#657451] shrink-0 mt-0.5" />
+                <div className="flex items-start gap-2 text-xs text-[#F1EBDD] bg-white/[0.06] border border-[#B49A75]/40 rounded-xl p-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#B49A75] shrink-0 mt-0.5" />
                   <span>
                     Demo confirmation: <strong>{subscribedEmail}</strong>{' '}
                     validated locally. No live email server is connected.
@@ -307,8 +319,8 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Policy & Social Row */}
-        <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#252721]/65">
+        {/* Policy & Social Row */}
+        <div className="pt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#FAF8F2]/60">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {(
               [
@@ -328,7 +340,7 @@ export function Footer() {
                   triggerHaptic('transition');
                   setActiveTopic(topic);
                 }}
-                className="hover:text-[#252721] transition-colors cursor-pointer"
+                className="hover:text-[#FAF8F2] transition-colors cursor-pointer min-h-[32px]"
               >
                 {topic}
               </button>
@@ -340,7 +352,7 @@ export function Footer() {
               href="https://www.instagram.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#252721] transition-colors"
+              className="hover:text-[#FAF8F2] transition-colors"
             >
               Instagram
             </a>
@@ -348,12 +360,34 @@ export function Footer() {
               href="https://www.pinterest.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#252721] transition-colors"
+              className="hover:text-[#FAF8F2] transition-colors"
             >
               Pinterest
             </a>
-            <span>© {new Date().getFullYear()} ANSHE</span>
+            <span className="font-tech-mono">
+              © {new Date().getFullYear()} ANSHE
+            </span>
           </div>
+        </div>
+
+        {/* Stage 6 Dramatic Full-Width Closing Wordmark with Horizontal Optical Motion Streak */}
+        <div
+          className="mt-10 pt-6 border-t border-white/10 relative select-none overflow-hidden text-center"
+          aria-hidden="true"
+        >
+          {/* Horizontal Motion-Blur Optical Light Streak */}
+          <span
+            className="font-brutalist font-extrabold uppercase tracking-[0.14em] leading-none block text-[#B49A75]/20 blur-[5px] scale-x-105 pointer-events-none"
+            style={{ fontSize: 'clamp(4rem, 18.5vw, 17rem)' }}
+          >
+            ANSHE
+          </span>
+          <span
+            className="font-brutalist font-extrabold uppercase tracking-[0.12em] leading-none block -mt-[0.98em] bg-gradient-to-b from-[#FAF8F2] via-[#E5DEC9] to-[#657451]/60 bg-clip-text text-transparent"
+            style={{ fontSize: 'clamp(4rem, 18.5vw, 17rem)' }}
+          >
+            ANSHE
+          </span>
         </div>
       </div>
 
@@ -366,20 +400,20 @@ export function Footer() {
           aria-label={POLICY_CONTENT[activeTopic].title}
         >
           <div
-            className="fixed inset-0 bg-[#252721]/50"
+            className="fixed inset-0 bg-[#070709]/80"
             onClick={() => {
               playSound('panelClose');
               triggerHaptic('light');
               setActiveTopic(null);
             }}
           />
-          <div className="relative w-full max-w-md anshe-glass-light rounded-3xl p-6 sm:p-7 space-y-4">
+          <div className="relative w-full max-w-md anshe-glass-dark text-[#F4F2ED] rounded-3xl p-6 sm:p-7 space-y-4">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#657451]">
+                <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C5AA82]">
                   {POLICY_CONTENT[activeTopic].subtitle}
                 </p>
-                <h3 className="font-editorial text-2xl font-semibold text-[#252721] mt-1">
+                <h3 className="font-editorial text-2xl font-semibold text-[#F4F2ED] mt-1">
                   {POLICY_CONTENT[activeTopic].title}
                 </h3>
               </div>
@@ -390,13 +424,13 @@ export function Footer() {
                   triggerHaptic('light');
                   setActiveTopic(null);
                 }}
-                className="anshe-tactile-ring w-9 h-9 rounded-full flex items-center justify-center text-[#252721] hover:bg-[#252721]/8 cursor-pointer"
+                className="anshe-tactile-ring w-10 h-10 rounded-full flex items-center justify-center text-[#F4F2ED] hover:bg-white/10 cursor-pointer"
                 aria-label="Close dialog"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="space-y-3 text-sm text-[#252721]/80 leading-relaxed">
+            <div className="space-y-3 text-sm text-[#F4F2ED]/75 leading-relaxed">
               {POLICY_CONTENT[activeTopic].body.map((para) => (
                 <p key={para}>{para}</p>
               ))}

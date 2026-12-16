@@ -1,12 +1,19 @@
 :root {
-  --anshe-olive: #657451;
-  --anshe-deep-olive: #414c35;
-  --anshe-cream: #f1ebdd;
+  --anshe-void: #070709;
+  --anshe-surface: #0b0b0f;
+  --anshe-elevated: #111218;
+  --anshe-ink: #f4f2ed;
+  --anshe-muted: #a1a1aa;
+  --anshe-olive: #8fa86f;
+  --anshe-deep-olive: #657451;
+  --anshe-cream: #f4f2ed;
   --anshe-ivory: #faf8f2;
-  --anshe-charcoal: #252721;
-  --anshe-sand: #b49a75;
+  --anshe-charcoal: #0b0b0f;
+  --anshe-sand: #c5aa82;
 
   --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-brutalist: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
@@ -14,10 +21,12 @@
 
 @layer base {
   html {
-    background-color: var(--anshe-cream);
-    color: var(--anshe-charcoal);
+    background-color: #070709;
+    color: #f4f2ed;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -25,10 +34,11 @@
   body {
     margin: 0;
     padding: 0;
-    background-color: var(--anshe-cream);
-    color: var(--anshe-charcoal);
+    background-color: #070709;
+    color: #f4f2ed;
     overflow-x: hidden;
-    min-height: 100vh;
+    min-height: 100dvh;
+    letter-spacing: 0.01em;
   }
 
   h1,
@@ -37,6 +47,16 @@
   .font-editorial {
     font-family: var(--font-display);
     text-wrap: balance;
+  }
+
+  .font-brutalist {
+    font-family: var(--font-brutalist);
+    text-wrap: balance;
+  }
+
+  .font-tech-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
 
   button,
@@ -57,6 +77,35 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes ansheShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.anshe-shimmer {
+  background: linear-gradient(
+    90deg,
+    #111218 0%,
+    #1c1e27 45%,
+    #111218 90%
+  );
+  background-size: 200% 100%;
+  animation: ansheShimmer 1.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

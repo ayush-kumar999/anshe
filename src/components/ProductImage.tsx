@@ -157,7 +157,7 @@ export function ProductImage({
   selectedColour,
   mode = 'primary',
   className = '',
-  aspectClassName = 'aspect-[4/3]',
+  aspectClassName = 'aspect-[4/5]',
   priority = false,
 }: ProductImageProps) {
   const activeColourName =
@@ -177,9 +177,9 @@ export function ProductImage({
   const objectPosition =
     colourOverride?.position ??
     (mode === 'primary'
-      ? product.primaryImagePosition ?? '50% 50%'
+      ? product.primaryImagePosition ?? '50% 18%'
       : mode === 'editorial'
-        ? product.editorialImagePosition ?? '50% 50%'
+        ? product.editorialImagePosition ?? '50% 24%'
         : product.detailImagePosition ?? '50% 50%');
 
   const zoom =
@@ -203,11 +203,11 @@ export function ProductImage({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#EAE3D2] ${aspectClassName} ${className}`}
+      className={`relative overflow-hidden bg-[#12131A] ${aspectClassName} ${className}`}
     >
       {imgStatus === 'loading' && (
         <div
-          className="absolute inset-0 bg-gradient-to-br from-[#F1EBDD] via-[#E8E0CE] to-[#DDD3BE]"
+          className="absolute inset-0 anshe-shimmer"
           aria-hidden="true"
         />
       )}
@@ -227,7 +227,7 @@ export function ProductImage({
               transform: zoom > 1 ? `scale(${zoom})` : undefined,
               filter: toneGrade?.filter,
             }}
-            className={`w-full h-full object-cover transition-all duration-300 ease-out ${
+            className={`w-full h-full object-cover object-top transition-all duration-300 ease-out ${
               imgStatus === 'loaded' ? 'opacity-100' : 'opacity-0'
             }`}
           />
@@ -240,14 +240,14 @@ export function ProductImage({
           )}
         </>
       ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#FAF8F2] to-[#E6DEC9]">
-          <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#657451]">
+        <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#12131A] to-[#0B0B0F]">
+          <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8FA86F]">
             {product.category}
           </p>
-          <p className="font-editorial text-xl font-semibold text-[#252721] mt-1">
+          <p className="font-editorial text-xl font-semibold text-[#F4F2ED] mt-1">
             {product.name}
           </p>
-          <p className="text-xs text-[#252721]/60 mt-1">{activeColourName}</p>
+          <p className="text-xs text-[#F4F2ED]/60 mt-1">{activeColourName}</p>
         </div>
       )}
     </div>

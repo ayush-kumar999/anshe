@@ -297,27 +297,27 @@ export function EntryIntro() {
       {/* Left Split Curtain Panel */}
       <div
         ref={leftCurtainRef}
-        className="absolute inset-y-0 left-0 w-1/2 bg-[#252721] border-r border-[#F1EBDD]/20"
+        className="absolute inset-y-0 left-0 w-1/2 bg-[#070709] border-r border-[#F4F2ED]/16"
         style={{
           backgroundImage:
-            'radial-gradient(circle at 100% 45%, rgba(65, 76, 53, 0.52) 0%, rgba(37, 39, 33, 0.98) 72%)',
+            'radial-gradient(circle at 100% 45%, rgba(56, 189, 248, 0.16) 0%, rgba(7, 7, 9, 0.98) 72%)',
         }}
         aria-hidden="true"
       >
-        <div className="absolute inset-y-0 right-0 w-[3px] bg-gradient-to-b from-transparent via-[#F1EBDD]/60 to-transparent" />
+        <div className="absolute inset-y-0 right-0 w-[3px] bg-gradient-to-b from-transparent via-[#F4F2ED]/50 to-transparent" />
       </div>
 
       {/* Right Split Curtain Panel */}
       <div
         ref={rightCurtainRef}
-        className="absolute inset-y-0 right-0 w-1/2 bg-[#252721] border-l border-[#F1EBDD]/20"
+        className="absolute inset-y-0 right-0 w-1/2 bg-[#070709] border-l border-[#F4F2ED]/16"
         style={{
           backgroundImage:
-            'radial-gradient(circle at 0% 45%, rgba(65, 76, 53, 0.52) 0%, rgba(37, 39, 33, 0.98) 72%)',
+            'radial-gradient(circle at 0% 45%, rgba(56, 189, 248, 0.16) 0%, rgba(7, 7, 9, 0.98) 72%)',
         }}
         aria-hidden="true"
       >
-        <div className="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-transparent via-[#F1EBDD]/60 to-transparent" />
+        <div className="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-transparent via-[#F4F2ED]/50 to-transparent" />
       </div>
 
       {/* Subtle Editorial Winter Background Imagery */}
@@ -331,7 +331,7 @@ export function EntryIntro() {
           alt=""
           className="w-full h-full object-cover object-[50%_24%] grayscale contrast-125"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#252721]/85 via-[#414C35]/55 to-[#252721]/92" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#070709]/88 via-[#0E1117]/60 to-[#070709]/95" />
       </div>
 
       {/* Glowing Muted Sand Architectural Hairline Border Frame */}

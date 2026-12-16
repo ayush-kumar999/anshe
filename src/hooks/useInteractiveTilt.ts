@@ -20,8 +20,11 @@ export function useInteractiveTilt<T extends HTMLElement = HTMLDivElement>({
   const prefersReducedMotion =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouchPointer =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(pointer: coarse)').matches;
 
-  const isDisabled = disabled || prefersReducedMotion;
+  const isDisabled = disabled || prefersReducedMotion || isTouchPointer;
 
   const resetTilt = useCallback(() => {
     const el = ref.current;

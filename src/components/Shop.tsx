@@ -520,12 +520,12 @@ export function Shop() {
   const banner = DEPARTMENT_BANNERS[filters.department];
 
   return (
-    <main className="pt-22 pb-20 min-h-screen bg-[#F1EBDD]">
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+    <main className="pt-22 pb-20 min-h-screen bg-[#070709] text-[#F4F2ED]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
         {/* Department Switcher Bar */}
-        <div className="py-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#252721]/10">
+        <div className="py-3 flex flex-wrap items-center justify-between gap-3 border-b border-white/10">
           <div
-            className="inline-flex items-center p-1 rounded-full bg-[#FAF8F2] border border-[#252721]/12 overflow-x-auto max-w-full"
+            className="inline-flex items-center p-1 rounded-full bg-[#0E0F14] border border-white/12 overflow-x-auto max-w-full"
             role="tablist"
             aria-label="Storefront Departments"
           >
@@ -540,14 +540,14 @@ export function Shop() {
                   onClick={() => handleDepartmentSwitch(dept, idx)}
                   className={`anshe-tactile-ring h-9 px-4 sm:px-5 rounded-full text-xs font-semibold tracking-[0.12em] uppercase transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5 ${
                     active
-                      ? 'bg-[#252721] text-[#FAF8F2]'
-                      : 'text-[#252721]/70 hover:text-[#252721]'
+                      ? 'bg-[#F4F2ED] text-[#070709]'
+                      : 'text-[#F4F2ED]/70 hover:text-[#F4F2ED]'
                   }`}
                 >
                   <span>{dept === 'All' ? 'All Mall' : dept}</span>
                   <span
                     className={`text-[10px] tabular-nums ${
-                      active ? 'text-[#B49A75]' : 'text-[#252721]/45'
+                      active ? 'text-[#070709]/65' : 'text-[#F4F2ED]/45'
                     }`}
                   >
                     {departmentCounts[dept]}
@@ -559,7 +559,7 @@ export function Shop() {
 
           {/* Sort, View Mode & Mobile Filter Controls */}
           <div className="flex flex-wrap items-center gap-2">
-            <div className="hidden sm:inline-flex items-center p-0.5 rounded-full bg-[#FAF8F2] border border-[#252721]/12">
+            <div className="hidden sm:inline-flex items-center p-0.5 rounded-full bg-[#0E0F14] border border-white/12">
               <button
                 type="button"
                 onClick={() => {
@@ -568,8 +568,8 @@ export function Shop() {
                 }}
                 className={`h-8 px-3 rounded-full text-[11px] font-semibold uppercase tracking-[0.08em] inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                   showOrganizedShelves
-                    ? 'bg-[#657451] text-[#FAF8F2]'
-                    : 'text-[#252721]/70 hover:text-[#252721]'
+                    ? 'bg-[#8FA86F] text-[#070709]'
+                    : 'text-[#F4F2ED]/70 hover:text-[#F4F2ED]'
                 }`}
               >
                 <Rows3 className="w-3.5 h-3.5" />
@@ -583,8 +583,8 @@ export function Shop() {
                 }}
                 className={`h-8 px-3 rounded-full text-[11px] font-semibold uppercase tracking-[0.08em] inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                   !showOrganizedShelves
-                    ? 'bg-[#657451] text-[#FAF8F2]'
-                    : 'text-[#252721]/70 hover:text-[#252721]'
+                    ? 'bg-[#8FA86F] text-[#070709]'
+                    : 'text-[#F4F2ED]/70 hover:text-[#F4F2ED]'
                 }`}
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
@@ -599,19 +599,19 @@ export function Shop() {
                 triggerHaptic('transition');
                 setMobileFiltersOpen(true);
               }}
-              className="lg:hidden anshe-btn anshe-tactile-ring h-10 px-4 rounded-full bg-[#FAF8F2] border border-[#252721]/14 text-xs font-semibold tracking-[0.1em] uppercase text-[#252721] inline-flex items-center gap-2 cursor-pointer"
+              className="lg:hidden anshe-btn anshe-tactile-ring h-10 px-4 rounded-full bg-[#0E0F14] border border-white/14 text-xs font-semibold tracking-[0.1em] uppercase text-[#F4F2ED] inline-flex items-center gap-2 cursor-pointer"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>FILTER</span>
               {activeChips.length > 0 && (
-                <span className="tabular-nums text-[#657451]">
+                <span className="tabular-nums text-[#8FA86F]">
                   ({activeChips.length})
                 </span>
               )}
             </button>
 
             <label className="relative inline-flex items-center">
-              <ArrowUpDown className="w-3.5 h-3.5 text-[#252721]/60 absolute left-3.5 pointer-events-none" />
+              <ArrowUpDown className="w-3.5 h-3.5 text-[#F4F2ED]/60 absolute left-3.5 pointer-events-none" />
               <select
                 value={filters.sortBy}
                 onChange={(e) => {
@@ -623,64 +623,76 @@ export function Shop() {
                   }));
                 }}
                 aria-label="SORT BY"
-                className="h-10 pl-9 pr-8 rounded-full bg-[#FAF8F2] border border-[#252721]/14 text-xs font-semibold tracking-[0.08em] uppercase text-[#252721] cursor-pointer appearance-none"
+                className="h-10 pl-9 pr-8 rounded-full bg-[#0E0F14] border border-white/14 text-xs font-semibold tracking-[0.08em] uppercase text-[#F4F2ED] cursor-pointer appearance-none"
               >
-                <option value="featured">SORT BY: Featured</option>
-                <option value="rating-desc">SORT BY: Customer Rating</option>
-                <option value="price-asc">SORT BY: Price Low to High</option>
-                <option value="price-desc">SORT BY: Price High to Low</option>
-                <option value="newest">SORT BY: Newest Arrivals</option>
-                <option value="name-asc">SORT BY: Name A to Z</option>
+                <option value="featured" className="bg-[#0E0F14] text-[#F4F2ED]">
+                  SORT BY: Featured
+                </option>
+                <option value="rating-desc" className="bg-[#0E0F14] text-[#F4F2ED]">
+                  SORT BY: Customer Rating
+                </option>
+                <option value="price-asc" className="bg-[#0E0F14] text-[#F4F2ED]">
+                  SORT BY: Price Low to High
+                </option>
+                <option value="price-desc" className="bg-[#0E0F14] text-[#F4F2ED]">
+                  SORT BY: Price High to Low
+                </option>
+                <option value="newest" className="bg-[#0E0F14] text-[#F4F2ED]">
+                  SORT BY: Newest Arrivals
+                </option>
+                <option value="name-asc" className="bg-[#0E0F14] text-[#F4F2ED]">
+                  SORT BY: Name A to Z
+                </option>
               </select>
             </label>
           </div>
         </div>
 
         {/* Dedicated Department Header Banner */}
-        <section className="mt-5 rounded-3xl overflow-hidden bg-[#252721] text-[#FAF8F2] border border-[#252721]/12 grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <section className="mt-5 rounded-3xl overflow-hidden bg-[#0E0F14] text-[#F4F2ED] border border-white/12 grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]">
           <div className="lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#B49A75]">
+              <p className="font-tech-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-[#C5AA82]">
                 {banner.eyebrow}
               </p>
-              <h1 className="font-editorial text-3xl sm:text-5xl font-semibold text-[#FAF8F2] mt-1.5">
+              <h1 className="font-editorial text-3xl sm:text-5xl font-semibold text-[#F4F2ED] mt-1.5">
                 {banner.title}
               </h1>
-              <p className="mt-2.5 text-sm text-[#F1EBDD]/80 max-w-2xl leading-relaxed">
+              <p className="mt-2.5 text-sm text-[#F4F2ED]/75 max-w-2xl leading-relaxed">
                 {banner.subtitle}
               </p>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#F1EBDD]/12 text-xs text-[#F1EBDD]/70">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10 text-xs text-[#F4F2ED]/65">
               <span>{banner.highlights}</span>
-              <span className="font-semibold text-[#FAF8F2] tabular-nums">
+              <span className="font-semibold text-[#F4F2ED] tabular-nums">
                 Showing {filteredProducts.length} of {departmentScopedProducts.length}{' '}
                 pieces
               </span>
             </div>
           </div>
 
-          <div className="lg:col-span-4 relative min-h-[190px] lg:min-h-[240px] bg-[#414C35] overflow-hidden">
+          <div className="lg:col-span-4 relative min-h-[190px] lg:min-h-[240px] bg-[#12131A] overflow-hidden">
             <img
               src={banner.image}
               alt={banner.title}
               referrerPolicy="no-referrer"
               style={{ objectPosition: banner.imagePosition }}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-top"
             />
             <div
-              className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-l from-transparent via-[#252721]/15 to-[#252721]/65 pointer-events-none"
+              className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-l from-transparent via-[#0E0F14]/25 to-[#0E0F14]/80 pointer-events-none"
               aria-hidden="true"
             />
           </div>
         </section>
 
-        {/* Amazon-Style Horizontal Visual Category Pills with Real Thumbnails */}
+        {/* Horizontal Visual Category Pills with Real Thumbnails */}
         <section
           aria-label="Shop by Visual Category"
-          className="mt-5 pb-4 border-b border-[#252721]/10"
+          className="mt-5 pb-4 border-b border-white/10"
         >
           <div className="flex items-center justify-between mb-2.5">
-            <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#252721]/65">
+            <p className="font-tech-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F4F2ED]/60">
               {filters.department === 'All'
                 ? 'Browse Mall Categories'
                 : `${filters.department}'s Categories`}
@@ -689,7 +701,7 @@ export function Shop() {
               <button
                 type="button"
                 onClick={() => handleVisualCategoryClick('All', 0)}
-                className="text-xs font-semibold text-[#657451] hover:text-[#414C35] cursor-pointer"
+                className="text-xs font-semibold text-[#8FA86F] hover:text-[#C5AA82] cursor-pointer"
               >
                 Show All Categories
               </button>
@@ -703,8 +715,8 @@ export function Shop() {
               onClick={() => handleVisualCategoryClick('All', 0)}
               className={`anshe-tactile-ring shrink-0 h-14 px-4 rounded-2xl border flex items-center gap-2.5 transition-all cursor-pointer ${
                 filters.categories.length === 0
-                  ? 'bg-[#252721] border-[#252721] text-[#FAF8F2]'
-                  : 'bg-[#FAF8F2] border-[#252721]/12 text-[#252721] hover:border-[#657451]'
+                  ? 'bg-[#F4F2ED] border-[#F4F2ED] text-[#070709]'
+                  : 'bg-[#0E0F14] border-white/12 text-[#F4F2ED] hover:border-white/35'
               }`}
             >
               <LayoutGrid className="w-4 h-4 shrink-0" />
@@ -715,8 +727,8 @@ export function Shop() {
                 <span
                   className={`block text-[10px] tabular-nums ${
                     filters.categories.length === 0
-                      ? 'text-[#B49A75]'
-                      : 'text-[#252721]/55'
+                      ? 'text-[#070709]/65'
+                      : 'text-[#F4F2ED]/55'
                   }`}
                 >
                   {departmentScopedProducts.length} pieces
@@ -735,16 +747,16 @@ export function Shop() {
                   }
                   className={`anshe-tactile-ring shrink-0 h-14 pl-2 pr-4 rounded-2xl border flex items-center gap-3 transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#657451] border-[#657451] text-[#FAF8F2]'
-                      : 'bg-[#FAF8F2] border-[#252721]/12 text-[#252721] hover:border-[#657451]'
+                      ? 'bg-[#8FA86F] border-[#8FA86F] text-[#070709]'
+                      : 'bg-[#0E0F14] border-white/12 text-[#F4F2ED] hover:border-white/35'
                   }`}
                 >
-                  <div className="w-10 h-10 rounded-xl overflow-hidden bg-[#EAE3D2] shrink-0 border border-[#252721]/8">
+                  <div className="w-10 h-10 rounded-xl overflow-hidden bg-[#161822] shrink-0 border border-white/10">
                     <img
                       src={pill.thumbnail}
                       alt={pill.category}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-top"
                     />
                   </div>
                   <div className="text-left">
@@ -753,7 +765,7 @@ export function Shop() {
                     </span>
                     <span
                       className={`block text-[10px] tabular-nums ${
-                        active ? 'text-[#FAF8F2]/80' : 'text-[#252721]/55'
+                        active ? 'text-[#070709]/75' : 'text-[#F4F2ED]/55'
                       }`}
                     >
                       {pill.count} {pill.count === 1 ? 'item' : 'items'}
@@ -777,17 +789,17 @@ export function Shop() {
                   triggerHaptic('selection');
                   chip.onRemove();
                 }}
-                className="anshe-btn anshe-tactile-ring h-8 px-3 rounded-full bg-[#FAF8F2] border border-[#252721]/14 text-xs font-medium text-[#252721] inline-flex items-center gap-1.5 hover:border-[#657451] cursor-pointer"
+                className="anshe-btn anshe-tactile-ring h-8 px-3 rounded-full bg-[#0E0F14] border border-white/15 text-xs font-medium text-[#F4F2ED] inline-flex items-center gap-1.5 hover:border-[#8FA86F] cursor-pointer"
               >
                 <span>{chip.label}</span>
-                <X className="w-3.5 h-3.5 text-[#252721]/60" />
+                <X className="w-3.5 h-3.5 text-[#F4F2ED]/60" />
               </button>
             ))}
 
             <button
               type="button"
               onClick={clearAllFilters}
-              className="text-xs font-semibold text-[#657451] hover:text-[#414C35] px-2 py-1 cursor-pointer"
+              className="text-xs font-semibold text-[#8FA86F] hover:text-[#C5AA82] px-2 py-1 cursor-pointer"
             >
               Clear All
             </button>
@@ -808,18 +820,18 @@ export function Shop() {
 
           <div ref={gridRef} className="flex-1 min-w-0">
             {filteredProducts.length === 0 ? (
-              <div className="bg-[#FAF8F2] border border-[#252721]/10 rounded-3xl p-10 sm:p-14 text-center">
-                <p className="font-editorial text-3xl text-[#252721]">
+              <div className="bg-[#0E0F14] border border-white/10 rounded-3xl p-10 sm:p-14 text-center">
+                <p className="font-editorial text-3xl text-[#F4F2ED]">
                   No pieces match your current selection.
                 </p>
-                <p className="mt-2 text-sm text-[#252721]/65 max-w-md mx-auto">
+                <p className="mt-2 text-sm text-[#F4F2ED]/65 max-w-md mx-auto">
                   Adjust your department, size, colour, or price filters to
                   explore the rest of the ANSHE winter mall.
                 </p>
                 <button
                   type="button"
                   onClick={clearAllFilters}
-                  className="anshe-btn mt-6 h-11 px-7 rounded-full bg-[#657451] text-[#FAF8F2] text-xs font-semibold tracking-[0.14em] uppercase cursor-pointer"
+                  className="anshe-btn mt-6 h-11 px-7 rounded-full bg-[#F4F2ED] hover:bg-[#C5AA82] text-[#070709] text-xs font-bold tracking-[0.14em] uppercase cursor-pointer"
                 >
                   Clear All Filters
                 </button>
@@ -829,14 +841,14 @@ export function Shop() {
               <div className="space-y-12">
                 {allMallDepartmentShelves.map((shelf, deptIdx) => (
                   <section key={shelf.department} className="space-y-4">
-                    <div className="flex items-end justify-between gap-4 pb-3 border-b border-[#252721]/10">
+                    <div className="flex items-end justify-between gap-4 pb-3 border-b border-white/10">
                       <div>
-                        <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#657451]">
+                        <p className="font-tech-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-[#8FA86F]">
                           Dedicated Storefront
                         </p>
-                        <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#252721] mt-0.5">
+                        <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#F4F2ED] mt-0.5">
                           {shelf.department}&apos;s Winter Edit{' '}
-                          <span className="text-sm font-sans font-normal text-[#252721]/55 tabular-nums">
+                          <span className="text-sm font-sans font-normal text-[#F4F2ED]/55 tabular-nums">
                             ({shelf.totalCount} unique items)
                           </span>
                         </h2>
@@ -846,14 +858,14 @@ export function Shop() {
                         onClick={() =>
                           handleDepartmentSwitch(shelf.department, deptIdx + 1)
                         }
-                        className="anshe-btn text-xs font-semibold tracking-[0.1em] uppercase text-[#657451] hover:text-[#414C35] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                        className="anshe-btn text-xs font-semibold tracking-[0.1em] uppercase text-[#8FA86F] hover:text-[#C5AA82] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                       >
                         <span>Shop All {shelf.department}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
                       {shelf.previewItems.map((product, idx) => (
                         <ProductCard
                           key={product.id}
@@ -870,12 +882,12 @@ export function Shop() {
               <div className="space-y-10">
                 {categoryShelves.map((shelf, shelfIdx) => (
                   <section key={shelf.category} className="space-y-4">
-                    <div className="flex items-end justify-between gap-4 pb-2.5 border-b border-[#252721]/10">
+                    <div className="flex items-end justify-between gap-4 pb-2.5 border-b border-white/10">
                       <div className="flex items-baseline gap-2.5">
-                        <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#252721]">
+                        <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#F4F2ED]">
                           {shelf.category}
                         </h2>
-                        <span className="text-xs text-[#252721]/55 tabular-nums">
+                        <span className="text-xs text-[#F4F2ED]/55 tabular-nums">
                           {shelf.totalCount}{' '}
                           {shelf.totalCount === 1 ? 'piece' : 'pieces'}
                         </span>
@@ -888,14 +900,14 @@ export function Shop() {
                             shelfIdx + 1,
                           )
                         }
-                        className="text-xs font-semibold tracking-[0.1em] uppercase text-[#657451] hover:text-[#414C35] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                        className="text-xs font-semibold tracking-[0.1em] uppercase text-[#8FA86F] hover:text-[#C5AA82] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
                       >
                         <span>View All {shelf.totalCount}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
                       {shelf.previewItems.map((product, idx) => (
                         <ProductCard
                           key={product.id}
@@ -908,17 +920,17 @@ export function Shop() {
                 ))}
               </div>
             ) : (
-              /* Amazon-Style 24-Item Paginated Grid */
+              /* 24-Item Paginated Grid */
               <div className="space-y-6">
                 {/* Results Range Header */}
-                <div className="bg-[#FAF8F2] border border-[#252721]/10 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <p className="text-[#252721]/80 font-medium tabular-nums">
+                <div className="bg-[#0E0F14] border border-white/10 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <p className="text-[#F4F2ED]/75 font-medium tabular-nums">
                     Showing{' '}
-                    <span className="font-semibold text-[#252721]">
+                    <span className="font-semibold text-[#F4F2ED]">
                       {pageStartIndex + 1}–{pageEndIndex}
                     </span>{' '}
                     of{' '}
-                    <span className="font-semibold text-[#252721]">
+                    <span className="font-semibold text-[#F4F2ED]">
                       {filteredProducts.length}
                     </span>{' '}
                     results
@@ -926,12 +938,12 @@ export function Shop() {
                       ? ` in ${filters.department}`
                       : ' across Men, Women & Kids'}
                   </p>
-                  <p className="text-[#252721]/55 tabular-nums">
+                  <p className="text-[#F4F2ED]/55 tabular-nums">
                     Page {safePage} of {totalPages} · {PAGE_SIZE} per page
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+                <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
                   {paginatedProducts.map((product, idx) => (
                     <ProductCard
                       key={product.id}
@@ -941,13 +953,13 @@ export function Shop() {
                   ))}
                 </div>
 
-                {/* Amazon-Style Numbered Pagination Controls */}
+                {/* Numbered Pagination Controls */}
                 {totalPages > 1 && (
                   <nav
                     aria-label="Catalog Pagination"
-                    className="pt-6 border-t border-[#252721]/10 flex flex-col sm:flex-row items-center justify-between gap-4"
+                    className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4"
                   >
-                    <p className="text-xs text-[#252721]/60 tabular-nums">
+                    <p className="text-xs text-[#F4F2ED]/60 tabular-nums">
                       Showing {pageStartIndex + 1}–{pageEndIndex} of{' '}
                       {filteredProducts.length} pieces
                     </p>
@@ -957,7 +969,7 @@ export function Shop() {
                         type="button"
                         disabled={safePage <= 1}
                         onClick={() => handlePageChange(safePage - 1)}
-                        className="anshe-tactile-ring h-10 px-3.5 rounded-full bg-[#FAF8F2] border border-[#252721]/14 text-xs font-semibold text-[#252721] hover:border-[#657451] disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1 cursor-pointer"
+                        className="anshe-tactile-ring h-10 px-3.5 rounded-full bg-[#0E0F14] border border-white/14 text-xs font-semibold text-[#F4F2ED] hover:border-[#8FA86F] disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1 cursor-pointer"
                         aria-label="Previous page"
                       >
                         <ChevronLeft className="w-4 h-4" />
@@ -969,7 +981,7 @@ export function Shop() {
                           typeof token === 'string' ? (
                             <span
                               key={token}
-                              className="w-8 h-10 inline-flex items-center justify-center text-xs text-[#252721]/50 select-none"
+                              className="w-8 h-10 inline-flex items-center justify-center text-xs text-[#F4F2ED]/45 select-none"
                               aria-hidden="true"
                             >
                               …
@@ -985,8 +997,8 @@ export function Shop() {
                               aria-label={`Page ${token}`}
                               className={`anshe-tactile-ring min-w-[40px] h-10 px-2.5 rounded-full text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
                                 token === safePage
-                                  ? 'bg-[#252721] text-[#FAF8F2] border border-[#252721]'
-                                  : 'bg-[#FAF8F2] border border-[#252721]/14 text-[#252721] hover:border-[#657451]'
+                                  ? 'bg-[#F4F2ED] text-[#070709] border border-[#F4F2ED]'
+                                  : 'bg-[#0E0F14] border border-white/14 text-[#F4F2ED] hover:border-[#8FA86F]'
                               }`}
                             >
                               {token}
@@ -998,7 +1010,7 @@ export function Shop() {
                         type="button"
                         disabled={safePage >= totalPages}
                         onClick={() => handlePageChange(safePage + 1)}
-                        className="anshe-tactile-ring h-10 px-3.5 rounded-full bg-[#FAF8F2] border border-[#252721]/14 text-xs font-semibold text-[#252721] hover:border-[#657451] disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1 cursor-pointer"
+                        className="anshe-tactile-ring h-10 px-3.5 rounded-full bg-[#0E0F14] border border-white/14 text-xs font-semibold text-[#F4F2ED] hover:border-[#8FA86F] disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1 cursor-pointer"
                         aria-label="Next page"
                       >
                         <span>Next</span>

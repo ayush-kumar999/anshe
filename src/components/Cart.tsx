@@ -76,19 +76,19 @@ export function Cart() {
       aria-label="Shopping Bag"
     >
       <div
-        className="fixed inset-0 bg-[#252721]/50"
+        className="fixed inset-0 bg-[#070709]/80"
         onClick={handleCloseBag}
       />
 
-      <aside className="relative w-full max-w-md h-full anshe-glass-light anshe-bag-hinge flex flex-col">
+      <aside className="relative w-full max-w-md h-full anshe-glass-dark text-[#F4F2ED] anshe-bag-hinge flex flex-col">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-[#252721]/10 flex items-center justify-between">
+        <div className="px-6 py-5 border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag className="w-5 h-5 text-[#657451]" />
-            <h2 className="font-editorial text-2xl font-semibold text-[#252721]">
+            <ShoppingBag className="w-5 h-5 text-[#8FA86F]" />
+            <h2 className="font-editorial text-2xl font-semibold text-[#F4F2ED]">
               Shopping Bag
             </h2>
-            <span className="text-xs font-medium text-[#252721]/60 tabular-nums">
+            <span className="text-xs font-medium text-[#F4F2ED]/60 tabular-nums">
               ({cartCount})
             </span>
           </div>
@@ -96,7 +96,7 @@ export function Cart() {
           <button
             type="button"
             onClick={handleCloseBag}
-            className="anshe-tactile-ring w-10 h-10 rounded-full flex items-center justify-center text-[#252721] hover:bg-[#252721]/8 cursor-pointer"
+            className="anshe-tactile-ring w-10 h-10 rounded-full flex items-center justify-center text-[#F4F2ED] hover:bg-white/10 cursor-pointer"
             aria-label="Close shopping bag"
           >
             <X className="w-5 h-5" />
@@ -107,13 +107,13 @@ export function Cart() {
         <div className="flex-1 overflow-y-auto px-6 py-5">
           {cart.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12">
-              <div className="w-16 h-16 rounded-full bg-[#F1EBDD] border border-[#252721]/10 flex items-center justify-center mb-4">
-                <ShoppingBag className="w-6 h-6 text-[#657451]" />
+              <div className="w-16 h-16 rounded-full bg-white/[0.06] border border-white/12 flex items-center justify-center mb-4">
+                <ShoppingBag className="w-6 h-6 text-[#8FA86F]" />
               </div>
-              <p className="font-editorial text-2xl font-semibold text-[#252721]">
+              <p className="font-editorial text-2xl font-semibold text-[#F4F2ED]">
                 Your bag is empty.
               </p>
-              <p className="mt-1.5 text-sm text-[#252721]/65 max-w-xs">
+              <p className="mt-1.5 text-sm text-[#F4F2ED]/65 max-w-xs">
                 Explore winter puffers, heavyweight fleece, and tailored
                 streetwear layers.
               </p>
@@ -123,7 +123,7 @@ export function Cart() {
                   setIsCartOpen(false);
                   navigateTo('shop', { resetFilters: true });
                 }}
-                className="anshe-btn mt-6 h-11 px-6 rounded-full bg-[#657451] text-[#FAF8F2] text-xs font-semibold tracking-[0.14em] uppercase cursor-pointer"
+                className="anshe-btn mt-6 h-11 px-6 rounded-full bg-[#F4F2ED] hover:bg-[#C5AA82] text-[#070709] text-xs font-bold tracking-[0.14em] uppercase cursor-pointer"
               >
                 CONTINUE SHOPPING
               </button>
@@ -147,7 +147,7 @@ export function Cart() {
                   <div
                     key={item.lineId}
                     data-cart-row
-                    className="p-3.5 rounded-2xl bg-[#FAF8F2]/80 border border-[#252721]/10 shadow-[0_10px_24px_-16px_rgba(37,39,33,0.18)] flex gap-4 transition-transform duration-200 hover:-translate-y-0.5"
+                    className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 shadow-[0_14px_30px_-16px_rgba(0,0,0,0.7)] flex gap-4 transition-transform duration-200 hover:-translate-y-0.5"
                   >
                     <button
                       type="button"
@@ -189,21 +189,21 @@ export function Cart() {
                               origin,
                             });
                           }}
-                          className="text-sm font-semibold text-[#252721] text-left hover:text-[#657451] truncate cursor-pointer"
+                          className="text-sm font-semibold text-[#F4F2ED] text-left hover:text-[#C5AA82] truncate cursor-pointer"
                         >
                           {product.name}
                         </button>
                         <button
                           type="button"
                           onClick={() => removeFromCart(item.lineId)}
-                          className="text-[#252721]/45 hover:text-[#8B4D3E] p-1 cursor-pointer"
+                          className="text-[#F4F2ED]/45 hover:text-[#F87171] p-1 cursor-pointer"
                           aria-label={`Remove ${product.name}`}
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
 
-                      <p className="text-xs font-semibold text-[#252721] mt-0.5 tabular-nums">
+                      <p className="text-xs font-semibold text-[#F4F2ED] mt-0.5 tabular-nums">
                         {formatINR(product.price * item.quantity)}
                       </p>
 
@@ -219,10 +219,14 @@ export function Cart() {
                             )
                           }
                           aria-label={`Size for ${product.name}`}
-                          className="h-7 px-2 rounded-lg bg-[#F1EBDD] border border-[#252721]/12 text-[11px] font-medium text-[#252721] cursor-pointer"
+                          className="h-7 px-2 rounded-lg bg-[#14161D] border border-white/14 text-[11px] font-medium text-[#F4F2ED] cursor-pointer"
                         >
                           {product.sizes.map((sz) => (
-                            <option key={sz} value={sz}>
+                            <option
+                              key={sz}
+                              value={sz}
+                              className="bg-[#14161D] text-[#F4F2ED]"
+                            >
                               Size: {sz}
                             </option>
                           ))}
@@ -238,10 +242,14 @@ export function Cart() {
                             )
                           }
                           aria-label={`Colour for ${product.name}`}
-                          className="h-7 px-2 rounded-lg bg-[#F1EBDD] border border-[#252721]/12 text-[11px] font-medium text-[#252721] cursor-pointer"
+                          className="h-7 px-2 rounded-lg bg-[#14161D] border border-white/14 text-[11px] font-medium text-[#F4F2ED] cursor-pointer"
                         >
                           {product.colours.map((col) => (
-                            <option key={col.name} value={col.name}>
+                            <option
+                              key={col.name}
+                              value={col.name}
+                              className="bg-[#14161D] text-[#F4F2ED]"
+                            >
                               {col.name}
                             </option>
                           ))}
@@ -249,18 +257,18 @@ export function Cart() {
                       </div>
 
                       {/* Quantity Stepper */}
-                      <div className="mt-2.5 inline-flex items-center gap-2 rounded-full bg-[#F1EBDD] border border-[#252721]/12 px-1.5 py-0.5">
+                      <div className="mt-2.5 inline-flex items-center gap-2 rounded-full bg-[#14161D] border border-white/14 px-1.5 py-0.5">
                         <button
                           type="button"
                           onClick={() =>
                             updateCartQuantity(item.lineId, item.quantity - 1)
                           }
-                          className="anshe-tactile-ring w-6 h-6 rounded-full flex items-center justify-center text-[#252721] hover:bg-[#252721]/10 cursor-pointer"
+                          className="anshe-tactile-ring w-6 h-6 rounded-full flex items-center justify-center text-[#F4F2ED] hover:bg-white/10 cursor-pointer"
                           aria-label="Decrease quantity"
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="text-xs font-semibold tabular-nums min-w-[16px] text-center">
+                        <span className="text-xs font-semibold tabular-nums min-w-[16px] text-center text-[#F4F2ED]">
                           {item.quantity}
                         </span>
                         <button
@@ -268,7 +276,7 @@ export function Cart() {
                           onClick={() =>
                             updateCartQuantity(item.lineId, item.quantity + 1)
                           }
-                          className="anshe-tactile-ring w-6 h-6 rounded-full flex items-center justify-center text-[#252721] hover:bg-[#252721]/10 cursor-pointer"
+                          className="anshe-tactile-ring w-6 h-6 rounded-full flex items-center justify-center text-[#F4F2ED] hover:bg-white/10 cursor-pointer"
                           aria-label="Increase quantity"
                         >
                           <Plus className="w-3 h-3" />
@@ -284,12 +292,12 @@ export function Cart() {
 
         {/* Footer Subtotal & Honest Demo Checkout */}
         {cart.length > 0 && !demoNoticeOpen && (
-          <div className="p-6 border-t border-[#252721]/12 bg-[#FAF8F2]/90 pb-safe space-y-4">
+          <div className="p-6 border-t border-white/10 bg-[#0B0B0F]/95 pb-safe space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs uppercase tracking-[0.14em] text-[#252721]/65 font-semibold">
+              <span className="text-xs uppercase tracking-[0.14em] text-[#F4F2ED]/65 font-semibold">
                 Subtotal ({cartCount} {cartCount === 1 ? 'item' : 'items'})
               </span>
-              <span className="text-xl font-semibold text-[#252721] tabular-nums">
+              <span className="text-xl font-semibold text-[#F4F2ED] tabular-nums">
                 {formatINR(cartSubtotal)}
               </span>
             </div>
@@ -302,7 +310,7 @@ export function Cart() {
                   triggerHaptic('transition');
                   setDemoNoticeOpen(true);
                 }}
-                className="anshe-btn anshe-tactile-ring w-full h-12 rounded-full bg-[#657451] hover:bg-[#414C35] text-[#FAF8F2] text-xs font-semibold tracking-[0.14em] uppercase cursor-pointer"
+                className="anshe-btn anshe-tactile-ring w-full h-12 rounded-full bg-[#F4F2ED] hover:bg-[#C5AA82] text-[#070709] text-xs font-bold tracking-[0.14em] uppercase cursor-pointer"
               >
                 DEMO CHECKOUT · {formatINR(cartSubtotal)}
               </button>
@@ -313,7 +321,7 @@ export function Cart() {
                   setIsCartOpen(false);
                   navigateTo('shop');
                 }}
-                className="anshe-btn w-full h-10 rounded-full bg-transparent hover:bg-[#252721]/6 text-[#252721] text-xs font-semibold tracking-[0.12em] uppercase cursor-pointer"
+                className="anshe-btn w-full h-10 rounded-full bg-transparent hover:bg-white/[0.06] text-[#F4F2ED]/80 text-xs font-semibold tracking-[0.12em] uppercase cursor-pointer"
               >
                 CONTINUE SHOPPING
               </button>

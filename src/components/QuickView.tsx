@@ -225,26 +225,26 @@ export function QuickView() {
     >
       <div
         ref={backdropRef}
-        className="fixed inset-0 bg-[#252721]/55"
+        className="fixed inset-0 bg-[#070709]/80"
         onClick={handleAnimatedClose}
       />
 
       <div
         ref={modalCardRef}
-        className="relative w-full max-w-5xl anshe-glass-light rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-12 max-h-[90vh]"
+        className="relative w-full max-w-5xl anshe-glass-dark text-[#F4F2ED] rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-12 max-h-[90dvh]"
         style={{ transformStyle: 'preserve-3d' }}
       >
         <button
           type="button"
           onClick={handleAnimatedClose}
-          className="anshe-btn anshe-tactile-ring anshe-glass-light absolute top-3.5 right-3.5 z-30 w-10 h-10 rounded-full flex items-center justify-center text-[#252721] cursor-pointer"
+          className="anshe-btn anshe-tactile-ring anshe-glass-dark absolute top-3.5 right-3.5 z-30 w-10 h-10 rounded-full flex items-center justify-center text-[#F4F2ED] cursor-pointer"
           aria-label="Close quick view"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Interactive 3D 5-Slide Stage */}
-        <div ref={stagePanelRef} className="md:col-span-7 bg-[#ECE5D5] p-3 sm:p-4 flex flex-col">
+        <div ref={stagePanelRef} className="md:col-span-7 bg-[#12131A] p-3 sm:p-4 flex flex-col">
           <Product3DStage
             product={product}
             selectedColour={selectedColour}
@@ -260,39 +260,39 @@ export function QuickView() {
         >
           <div className="space-y-4">
             <div data-unfold-item>
-              <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#657451]">
+              <p className="font-tech-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-[#8FA86F]">
                 {product.styleCode} · {product.category} · {product.fit} Fit
               </p>
-              <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#252721] mt-1">
+              <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#F4F2ED] mt-1">
                 {product.name}
               </h2>
               <div className="mt-1.5 flex items-center flex-wrap gap-2 text-xs">
-                <div className="inline-flex items-center gap-0.5 text-[#B48A3E]">
+                <div className="inline-flex items-center gap-0.5 text-[#D8B467]">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
                       key={i}
                       className="w-3 h-3"
-                      fill={i < Math.round(product.rating) ? '#B48A3E' : 'none'}
+                      fill={i < Math.round(product.rating) ? '#D8B467' : 'none'}
                       strokeWidth={1.6}
                     />
                   ))}
                 </div>
-                <span className="font-semibold text-[#252721] tabular-nums">
+                <span className="font-semibold text-[#F4F2ED] tabular-nums">
                   {product.rating.toFixed(1)} ({product.reviewCount})
                 </span>
-                <span aria-hidden="true" className="text-[#252721]/30">
+                <span aria-hidden="true" className="text-[#F4F2ED]/25">
                   ·
                 </span>
-                <span className="text-[#657451] font-medium">
+                <span className="text-[#8FA86F] font-medium">
                   {product.specTag}
                 </span>
               </div>
               <div className="mt-1.5 flex items-baseline gap-2.5">
-                <span className="text-xl font-semibold text-[#252721] tabular-nums">
+                <span className="text-xl font-semibold text-[#F4F2ED] tabular-nums">
                   {formatINR(product.price)}
                 </span>
                 {product.originalPrice && (
-                  <span className="text-xs text-[#252721]/45 line-through tabular-nums">
+                  <span className="text-xs text-[#F4F2ED]/45 line-through tabular-nums">
                     {formatINR(product.originalPrice)}
                   </span>
                 )}
@@ -301,15 +301,15 @@ export function QuickView() {
 
             <p
               data-unfold-item
-              className="text-xs sm:text-sm text-[#252721]/75 leading-relaxed"
+              className="text-xs sm:text-sm text-[#F4F2ED]/75 leading-relaxed"
             >
               {product.description}
             </p>
 
             {/* Colour Selector */}
             <div data-unfold-item>
-              <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#252721]/65 mb-2">
-                Colour: <span className="text-[#252721]">{selectedColour}</span>
+              <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#F4F2ED]/60 mb-2">
+                Colour: <span className="text-[#F4F2ED]">{selectedColour}</span>
               </p>
               <div className="flex items-center gap-2 flex-wrap">
                 {product.colours.map((col, idx) => {
@@ -325,8 +325,8 @@ export function QuickView() {
                       }}
                       className={`w-7 h-7 rounded-full border transition-transform cursor-pointer ${
                         active
-                          ? 'ring-2 ring-[#657451] ring-offset-2 ring-offset-[#FAF8F2] scale-105'
-                          : 'border-[#252721]/25 hover:scale-105'
+                          ? 'ring-2 ring-[#8FA86F] ring-offset-2 ring-offset-[#0E0F14] scale-105'
+                          : 'border-white/25 hover:scale-105'
                       }`}
                       style={{ backgroundColor: col.hex }}
                       aria-label={`Select colour ${col.name}`}
@@ -338,7 +338,7 @@ export function QuickView() {
 
             {/* Size Selector */}
             <div data-unfold-item>
-              <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#252721]/65 mb-2">
+              <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#F4F2ED]/60 mb-2">
                 Size {product.sizeRequired ? '(Required)' : ''}
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -357,8 +357,8 @@ export function QuickView() {
                       }}
                       className={`anshe-tactile-ring h-9 min-w-[42px] px-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 ${
                         active
-                          ? 'bg-[#252721] text-[#FAF8F2]'
-                          : 'bg-[#F1EBDD] text-[#252721] hover:bg-[#E4DCC7]'
+                          ? 'bg-[#F4F2ED] text-[#070709]'
+                          : 'bg-white/[0.06] text-[#F4F2ED] hover:bg-white/[0.14]'
                       }`}
                     >
                       {sz}
@@ -369,7 +369,7 @@ export function QuickView() {
               {sizeError && (
                 <p
                   role="alert"
-                  className="mt-2 text-xs font-medium text-[#8B4D3E]"
+                  className="mt-2 text-xs font-medium text-[#F87171]"
                 >
                   Please choose a size first.
                 </p>
@@ -379,13 +379,13 @@ export function QuickView() {
 
           <div
             data-unfold-item
-            className="space-y-2.5 pt-3 border-t border-[#252721]/10"
+            className="space-y-2.5 pt-3 border-t border-white/10"
           >
             <button
               type="button"
               disabled={!product.inStock}
               onClick={handleAdd}
-              className="anshe-btn anshe-tactile-ring w-full h-11 rounded-full bg-[#657451] hover:bg-[#414C35] text-[#FAF8F2] text-xs font-semibold tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="anshe-btn anshe-tactile-ring w-full h-11 rounded-full bg-[#F4F2ED] hover:bg-[#C5AA82] text-[#070709] text-xs font-bold tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
               <span>{product.inStock ? 'ADD TO BAG' : 'OUT OF STOCK'}</span>
@@ -397,7 +397,7 @@ export function QuickView() {
                 const origin = getStageOrigin();
                 navigateTo('product', { productId: product.id, origin });
               }}
-              className="w-full h-9 text-xs font-semibold tracking-[0.1em] uppercase text-[#252721]/75 hover:text-[#252721] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full h-9 text-xs font-semibold tracking-[0.1em] uppercase text-[#F4F2ED]/75 hover:text-[#F4F2ED] inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <span>View Full Product Details</span>
               <ArrowRight className="w-3.5 h-3.5" />

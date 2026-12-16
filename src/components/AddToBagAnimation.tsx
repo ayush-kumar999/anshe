@@ -64,7 +64,7 @@ export function AddToBagAnimation() {
     >
       <div
         ref={flyerRef}
-        className="absolute top-0 left-0 w-[84px] h-[104px] rounded-2xl overflow-hidden border-2 border-[#FAF8F2] shadow-[0_22px_46px_-12px_rgba(37,39,33,0.45)] bg-[#EAE3D2]"
+        className="absolute top-0 left-0 w-[84px] h-[104px] rounded-2xl overflow-hidden border-2 border-[#F4F2ED] shadow-[0_22px_46px_-12px_rgba(0,0,0,0.75)] bg-[#12131A]"
         style={{
           transform: `translate3d(${
             activeFlight.fromRect.left + activeFlight.fromRect.width / 2 - 42

@@ -111,7 +111,7 @@ export function Navbar() {
     );
   }, [products, searchQuery]);
 
-  const useSolidGlass = scrolled || activePage !== 'home';
+  const isDarkHeroTop = !scrolled && activePage === 'home';
 
   const navItems: {
     label: string;
@@ -185,17 +185,17 @@ export function Navbar() {
     <>
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
-          useSolidGlass
-            ? 'anshe-glass-light border-b border-[#252721]/10'
-            : 'bg-transparent border-b border-transparent'
+          isDarkHeroTop
+            ? 'anshe-canvas-hud-dark border-b border-white/10 text-[#F4F2ED]'
+            : 'anshe-glass-dark border-b border-white/10 text-[#F4F2ED]'
         }`}
       >
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 h-14 sm:h-16 flex items-center justify-between gap-4 lg:gap-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-4 lg:gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
             onClick={() => navigateTo('home')}
-            className="font-editorial text-2xl sm:text-[26px] font-semibold tracking-[0.22em] text-[#252721] whitespace-nowrap shrink-0 cursor-pointer"
+            className="font-editorial text-2xl sm:text-[26px] font-semibold tracking-[0.22em] whitespace-nowrap shrink-0 cursor-pointer text-[#F4F2ED]"
             aria-label="ANSHE Home"
           >
             ANSHE
@@ -203,7 +203,7 @@ export function Navbar() {
 
           {/* Zone 2: Desktop Navigation Links */}
           <nav
-            className="hidden lg:flex items-center gap-7 text-[13px] font-medium tracking-[0.06em] text-[#252721]/85"
+            className="hidden lg:flex items-center gap-7 text-[13px] font-medium tracking-[0.06em] text-[#F4F2ED]/78"
             aria-label="Primary Navigation"
           >
             {navItems.map((item, idx) => (
@@ -215,7 +215,7 @@ export function Navbar() {
                   item.onClick();
                 }}
                 data-active={item.active}
-                className="anshe-nav-link hover:text-[#252721] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1"
+                className="anshe-nav-link hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1"
               >
                 {item.label}
               </button>
@@ -231,7 +231,7 @@ export function Navbar() {
                 triggerHaptic('transition');
                 setIsSearchOpen(true);
               }}
-              className="anshe-btn anshe-tactile-ring w-10 h-10 rounded-full flex items-center justify-center text-[#252721] hover:bg-[#252721]/8 cursor-pointer"
+              className="anshe-btn anshe-tactile-ring w-11 h-11 sm:w-10 sm:h-10 rounded-full flex items-center justify-center cursor-pointer text-[#F4F2ED] hover:bg-white/10"
               aria-label="Open product search"
             >
               <Search className="w-[18px] h-[18px]" strokeWidth={1.6} />
@@ -240,16 +240,17 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => navigateTo('wishlist')}
-              className="hidden sm:flex anshe-btn anshe-tactile-ring relative w-10 h-10 rounded-full items-center justify-center text-[#252721] hover:bg-[#252721]/8 cursor-pointer"
+              className="hidden sm:flex anshe-btn anshe-tactile-ring relative w-10 h-10 rounded-full items-center justify-center cursor-pointer text-[#F4F2ED] hover:bg-white/10"
               aria-label={`Wishlist (${wishlistCount} items)`}
             >
               <Heart
                 className="w-[18px] h-[18px]"
                 strokeWidth={1.6}
-                fill={activePage === 'wishlist' ? '#657451' : 'none'}
+                fill={activePage === 'wishlist' ? '#8FA86F' : 'none'}
+                color={activePage === 'wishlist' ? '#8FA86F' : '#F4F2ED'}
               />
               {wishlistCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#657451] text-[#FAF8F2] text-[10px] font-semibold flex items-center justify-center tabular-nums">
+                <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#8FA86F] text-[#070709] text-[10px] font-bold flex items-center justify-center tabular-nums">
                   {wishlistCount}
                 </span>
               )}
@@ -263,10 +264,10 @@ export function Navbar() {
                 triggerHaptic('transition');
                 setIsCartOpen(true);
               }}
-              className={`anshe-btn anshe-tactile-ring relative h-10 px-3 sm:px-3.5 rounded-full flex items-center gap-2 text-[#252721] bg-[#FAF8F2]/80 border hover:bg-[#FAF8F2] cursor-pointer whitespace-nowrap shrink-0 transition-all duration-300 ${
+              className={`anshe-btn anshe-tactile-ring relative h-10 px-3 sm:px-3.5 rounded-full flex items-center gap-2 text-[#F4F2ED] bg-white/[0.08] border hover:bg-white/[0.15] cursor-pointer whitespace-nowrap shrink-0 transition-all duration-300 ${
                 bagPulse
-                  ? 'scale-110 border-[#657451] ring-2 ring-[#657451]/35 bg-[#FAF8F2]'
-                  : 'border-[#252721]/12'
+                  ? 'scale-110 border-[#8FA86F] ring-2 ring-[#8FA86F]/40 bg-white/[0.16]'
+                  : 'border-white/15'
               }`}
               aria-label={`Shopping bag (${cartCount} items)`}
             >
@@ -285,10 +286,10 @@ export function Navbar() {
                   triggerHaptic('selection');
                   setSettingsOpen((prev) => !prev);
                 }}
-                className={`anshe-btn anshe-tactile-ring h-10 px-3 rounded-full flex items-center gap-2 border text-[#252721] cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+                className={`anshe-btn anshe-tactile-ring h-10 px-3 rounded-full flex items-center gap-2 border text-[#F4F2ED] cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                   preferences.soundEnabled
-                    ? 'bg-[#FAF8F2]/82 border-[#657451]/30 hover:bg-[#FAF8F2]'
-                    : 'bg-[#FAF8F2]/60 border-[#252721]/12 hover:bg-[#FAF8F2]'
+                    ? 'bg-white/[0.08] border-[#8FA86F]/45 hover:bg-white/[0.14]'
+                    : 'bg-white/[0.04] border-white/15 hover:bg-white/[0.1]'
                 }`}
                 aria-label="Sound and haptic preferences"
                 aria-expanded={settingsOpen}
@@ -301,26 +302,26 @@ export function Navbar() {
                     <span
                       data-pulsing={wavePulsing}
                       style={{ animationDelay: '0ms' }}
-                      className="anshe-sound-bar w-[2.5px] h-2.5 rounded-full bg-[#657451]"
+                      className="anshe-sound-bar w-[2.5px] h-2.5 rounded-full bg-[#8FA86F]"
                     />
                     <span
                       data-pulsing={wavePulsing}
                       style={{ animationDelay: '70ms' }}
-                      className="anshe-sound-bar w-[2.5px] h-3.5 rounded-full bg-[#657451]"
+                      className="anshe-sound-bar w-[2.5px] h-3.5 rounded-full bg-[#8FA86F]"
                     />
                     <span
                       data-pulsing={wavePulsing}
                       style={{ animationDelay: '130ms' }}
-                      className="anshe-sound-bar w-[2.5px] h-2 rounded-full bg-[#657451]"
+                      className="anshe-sound-bar w-[2.5px] h-2 rounded-full bg-[#8FA86F]"
                     />
                   </span>
                 ) : (
                   <VolumeX
-                    className="w-4 h-4 text-[#252721]/55"
+                    className="w-4 h-4 text-[#F4F2ED]/55"
                     strokeWidth={1.7}
                   />
                 )}
-                <span className="hidden xl:inline text-[11px] font-semibold tracking-[0.08em] uppercase text-[#252721]/85">
+                <span className="hidden xl:inline text-[11px] font-semibold tracking-[0.08em] uppercase text-[#F4F2ED]/85">
                   {preferences.soundEnabled
                     ? audioStatus === 'awaiting-gesture'
                       ? 'Audio Ready'
@@ -330,12 +331,12 @@ export function Navbar() {
               </button>
 
               {settingsOpen && (
-                <div className="anshe-glass-light absolute right-0 mt-2.5 w-72 rounded-2xl p-4 z-50 space-y-3.5">
-                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#252721]/10">
-                    <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#252721]/65">
-                      Acoustic & Haptic Engine
+                <div className="anshe-glass-dark absolute right-0 mt-2.5 w-72 rounded-2xl p-4 z-50 space-y-3.5">
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+                    <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#F4F2ED]/65">
+                      Acoustic &amp; Haptic Engine
                     </p>
-                    <span className="text-[11px] font-semibold text-[#657451] whitespace-nowrap">
+                    <span className="text-[11px] font-semibold text-[#8FA86F] whitespace-nowrap">
                       {audioStatus === 'active'
                         ? 'Active'
                         : audioStatus === 'awaiting-gesture'
@@ -348,15 +349,15 @@ export function Navbar() {
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
                       {preferences.soundEnabled ? (
-                        <Volume2 className="w-4 h-4 text-[#657451]" />
+                        <Volume2 className="w-4 h-4 text-[#8FA86F]" />
                       ) : (
-                        <VolumeX className="w-4 h-4 text-[#252721]/60" />
+                        <VolumeX className="w-4 h-4 text-[#F4F2ED]/60" />
                       )}
                       <div>
-                        <p className="text-sm font-medium text-[#252721]">
+                        <p className="text-sm font-medium text-[#F4F2ED]">
                           UI Soundscape
                         </p>
-                        <p className="text-[11px] text-[#252721]/60">
+                        <p className="text-[11px] text-[#F4F2ED]/55">
                           Synthesized Web Audio
                         </p>
                       </div>
@@ -368,12 +369,12 @@ export function Navbar() {
                       onClick={toggleSound}
                       className={`w-11 h-6 rounded-full transition-colors p-0.5 cursor-pointer shrink-0 ${
                         preferences.soundEnabled
-                          ? 'bg-[#657451]'
-                          : 'bg-[#252721]/20'
+                          ? 'bg-[#8FA86F]'
+                          : 'bg-white/20'
                       }`}
                     >
                       <span
-                        className={`block w-5 h-5 rounded-full bg-[#FAF8F2] shadow transition-transform ${
+                        className={`block w-5 h-5 rounded-full bg-[#070709] shadow transition-transform ${
                           preferences.soundEnabled
                             ? 'translate-x-5'
                             : 'translate-x-0'
@@ -385,10 +386,10 @@ export function Navbar() {
                   {/* Volume Slider */}
                   <div className="space-y-1.5 pt-1">
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-medium text-[#252721]/75">
+                      <span className="font-medium text-[#F4F2ED]/75">
                         Master Volume
                       </span>
-                      <span className="font-semibold text-[#252721] tabular-nums">
+                      <span className="font-semibold text-[#F4F2ED] tabular-nums">
                         {Math.round(preferences.soundVolume * 100)}%
                       </span>
                     </div>
@@ -402,19 +403,19 @@ export function Navbar() {
                       }
                       onPointerUp={() => playSound('dialSelect', { step: 4 })}
                       aria-label="Master sound volume"
-                      className="w-full h-1.5 rounded-full accent-[#657451] bg-[#252721]/14 cursor-pointer"
+                      className="w-full h-1.5 rounded-full accent-[#8FA86F] bg-white/15 cursor-pointer"
                     />
                   </div>
 
                   {/* Haptic Feedback */}
-                  <div className="pt-2.5 border-t border-[#252721]/10 flex items-center justify-between gap-3">
+                  <div className="pt-2.5 border-t border-white/10 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                      <Smartphone className="w-4 h-4 text-[#252721]/60" />
+                      <Smartphone className="w-4 h-4 text-[#F4F2ED]/60" />
                       <div>
-                        <p className="text-sm font-medium text-[#252721]">
+                        <p className="text-sm font-medium text-[#F4F2ED]">
                           Haptic Feedback
                         </p>
-                        <p className="text-[11px] text-[#252721]/60">
+                        <p className="text-[11px] text-[#F4F2ED]/55">
                           {hapticsSupported
                             ? 'Multi-pattern vibration'
                             : 'Not supported on device'}
@@ -429,12 +430,12 @@ export function Navbar() {
                       onClick={toggleHaptics}
                       className={`w-11 h-6 rounded-full transition-colors p-0.5 cursor-pointer shrink-0 disabled:opacity-40 disabled:cursor-not-allowed ${
                         preferences.hapticsEnabled && hapticsSupported
-                          ? 'bg-[#657451]'
-                          : 'bg-[#252721]/20'
+                          ? 'bg-[#8FA86F]'
+                          : 'bg-white/20'
                       }`}
                     >
                       <span
-                        className={`block w-5 h-5 rounded-full bg-[#FAF8F2] shadow transition-transform ${
+                        className={`block w-5 h-5 rounded-full bg-[#070709] shadow transition-transform ${
                           preferences.hapticsEnabled && hapticsSupported
                             ? 'translate-x-5'
                             : 'translate-x-0'
@@ -453,7 +454,7 @@ export function Navbar() {
                 triggerHaptic('transition');
                 setMobileOpen(true);
               }}
-              className="lg:hidden anshe-btn anshe-tactile-ring w-10 h-10 rounded-full flex items-center justify-center text-[#252721] hover:bg-[#252721]/8 cursor-pointer"
+              className="lg:hidden anshe-btn anshe-tactile-ring w-11 h-11 rounded-full flex items-center justify-center cursor-pointer text-[#F4F2ED] hover:bg-white/10"
               aria-label="Open menu"
             >
               <Menu className="w-5 h-5" strokeWidth={1.7} />
@@ -471,16 +472,16 @@ export function Navbar() {
           aria-label="Mobile Navigation"
         >
           <div
-            className="fixed inset-0 bg-[#252721]/45"
+            className="fixed inset-0 bg-[#070709]/75"
             onClick={() => {
               playSound('panelClose');
               setMobileOpen(false);
             }}
           />
-          <div className="relative ml-auto w-full max-w-sm h-full anshe-glass-light flex flex-col justify-between p-6 overflow-y-auto">
+          <div className="relative ml-auto w-full max-w-sm h-full anshe-glass-dark flex flex-col justify-between p-6 overflow-y-auto text-[#F4F2ED]">
             <div>
-              <div className="flex items-center justify-between pb-5 border-b border-[#252721]/10">
-                <span className="font-editorial text-2xl font-semibold tracking-[0.22em] text-[#252721]">
+              <div className="flex items-center justify-between pb-5 border-b border-white/10">
+                <span className="font-editorial text-2xl font-semibold tracking-[0.22em] text-[#F4F2ED]">
                   ANSHE
                 </span>
                 <button
@@ -489,7 +490,7 @@ export function Navbar() {
                     playSound('panelClose');
                     setMobileOpen(false);
                   }}
-                  className="w-11 h-11 rounded-full flex items-center justify-center text-[#252721] hover:bg-[#252721]/8 cursor-pointer"
+                  className="w-11 h-11 rounded-full flex items-center justify-center text-[#F4F2ED] hover:bg-white/10 cursor-pointer"
                   aria-label="Close menu"
                 >
                   <X className="w-5 h-5" />
@@ -505,7 +506,7 @@ export function Navbar() {
                       playSound('navSelect', { step: idx });
                       item.onClick();
                     }}
-                    className="min-h-[48px] px-3 rounded-xl text-left font-editorial text-2xl font-medium text-[#252721] hover:bg-[#657451]/10 transition-colors cursor-pointer"
+                    className="min-h-[48px] px-3 rounded-xl text-left font-editorial text-2xl font-medium text-[#F4F2ED] hover:bg-white/10 transition-colors cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -516,19 +517,19 @@ export function Navbar() {
                     setMobileOpen(false);
                     navigateTo('wishlist');
                   }}
-                  className="min-h-[48px] px-3 rounded-xl text-left flex items-center justify-between font-editorial text-2xl font-medium text-[#252721] hover:bg-[#657451]/10 transition-colors cursor-pointer"
+                  className="min-h-[48px] px-3 rounded-xl text-left flex items-center justify-between font-editorial text-2xl font-medium text-[#F4F2ED] hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <span>Wishlist</span>
-                  <span className="font-sans text-sm text-[#657451] tabular-nums">
+                  <span className="font-sans text-sm text-[#8FA86F] tabular-nums">
                     {wishlistCount}
                   </span>
                 </button>
               </nav>
             </div>
 
-            <div className="pt-5 border-t border-[#252721]/10 space-y-4 pb-safe">
+            <div className="pt-5 border-t border-white/10 space-y-4 pb-safe">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-[#252721]">
+                <span className="text-sm font-medium text-[#F4F2ED]">
                   UI Soundscape
                 </span>
                 <button
@@ -537,11 +538,11 @@ export function Navbar() {
                   aria-checked={preferences.soundEnabled}
                   onClick={toggleSound}
                   className={`w-12 h-7 rounded-full p-0.5 transition-colors cursor-pointer ${
-                    preferences.soundEnabled ? 'bg-[#657451]' : 'bg-[#252721]/20'
+                    preferences.soundEnabled ? 'bg-[#8FA86F]' : 'bg-white/20'
                   }`}
                 >
                   <span
-                    className={`block w-6 h-6 rounded-full bg-[#FAF8F2] shadow transition-transform ${
+                    className={`block w-6 h-6 rounded-full bg-[#070709] shadow transition-transform ${
                       preferences.soundEnabled ? 'translate-x-5' : 'translate-x-0'
                     }`}
                   />
@@ -550,8 +551,8 @@ export function Navbar() {
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#252721]/75">Master Volume</span>
-                  <span className="font-semibold text-[#252721] tabular-nums">
+                  <span className="text-[#F4F2ED]/75">Master Volume</span>
+                  <span className="font-semibold text-[#F4F2ED] tabular-nums">
                     {Math.round(preferences.soundVolume * 100)}%
                   </span>
                 </div>
@@ -563,17 +564,17 @@ export function Navbar() {
                   onChange={(e) => setSoundVolume(Number(e.target.value) / 100)}
                   onPointerUp={() => playSound('dialSelect', { step: 4 })}
                   aria-label="Mobile sound volume"
-                  className="w-full h-1.5 rounded-full accent-[#657451] bg-[#252721]/14 cursor-pointer"
+                  className="w-full h-1.5 rounded-full accent-[#8FA86F] bg-white/15 cursor-pointer"
                 />
               </div>
 
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-sm font-medium text-[#252721] block">
+                  <span className="text-sm font-medium text-[#F4F2ED] block">
                     Haptic Feedback
                   </span>
                   {!hapticsSupported && (
-                    <span className="text-[11px] text-[#252721]/60">
+                    <span className="text-[11px] text-[#F4F2ED]/55">
                       Unavailable in this browser
                     </span>
                   )}
@@ -586,12 +587,12 @@ export function Navbar() {
                   onClick={toggleHaptics}
                   className={`w-12 h-7 rounded-full p-0.5 transition-colors cursor-pointer disabled:opacity-40 ${
                     preferences.hapticsEnabled && hapticsSupported
-                      ? 'bg-[#657451]'
-                      : 'bg-[#252721]/20'
+                      ? 'bg-[#8FA86F]'
+                      : 'bg-white/20'
                   }`}
                 >
                   <span
-                    className={`block w-6 h-6 rounded-full bg-[#FAF8F2] shadow transition-transform ${
+                    className={`block w-6 h-6 rounded-full bg-[#070709] shadow transition-transform ${
                       preferences.hapticsEnabled && hapticsSupported
                         ? 'translate-x-5'
                         : 'translate-x-0'
@@ -613,23 +614,23 @@ export function Navbar() {
           aria-label="Search ANSHE catalog"
         >
           <div
-            className="fixed inset-0 bg-[#252721]/50"
+            className="fixed inset-0 bg-[#070709]/80"
             onClick={() => {
               playSound('panelClose');
               triggerHaptic('light');
               setIsSearchOpen(false);
             }}
           />
-          <div className="relative w-full max-w-2xl anshe-glass-light rounded-3xl p-5 sm:p-7 max-h-[82vh] flex flex-col">
-            <div className="flex items-center gap-3 pb-4 border-b border-[#252721]/12">
-              <Search className="w-5 h-5 text-[#657451] shrink-0" />
+          <div className="relative w-full max-w-2xl anshe-glass-dark rounded-3xl p-5 sm:p-7 max-h-[82dvh] flex flex-col text-[#F4F2ED]">
+            <div className="flex items-center gap-3 pb-4 border-b border-white/12">
+              <Search className="w-5 h-5 text-[#8FA86F] shrink-0" />
               <input
                 ref={searchInputRef}
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search coats, watches, boots, kids, cashmere..."
-                className="w-full bg-transparent text-base sm:text-lg text-[#252721] placeholder:text-[#252721]/45 focus:outline-none"
+                className="w-full bg-transparent text-base sm:text-lg text-[#F4F2ED] placeholder:text-[#F4F2ED]/40 focus:outline-none"
                 aria-label="Search products"
               />
               {searchQuery && (
@@ -640,7 +641,7 @@ export function Navbar() {
                     triggerHaptic('light');
                     setSearchQuery('');
                   }}
-                  className="text-xs font-medium px-2.5 py-1 rounded-full bg-[#252721]/8 text-[#252721] hover:bg-[#252721]/15 cursor-pointer whitespace-nowrap"
+                  className="text-xs font-medium px-2.5 py-1 rounded-full bg-white/10 text-[#F4F2ED] hover:bg-white/20 cursor-pointer whitespace-nowrap"
                 >
                   Clear
                 </button>
@@ -652,7 +653,7 @@ export function Navbar() {
                   triggerHaptic('light');
                   setIsSearchOpen(false);
                 }}
-                className="anshe-tactile-ring w-9 h-9 rounded-full flex items-center justify-center text-[#252721] hover:bg-[#252721]/8 cursor-pointer shrink-0"
+                className="anshe-tactile-ring w-9 h-9 rounded-full flex items-center justify-center text-[#F4F2ED] hover:bg-white/10 cursor-pointer shrink-0"
                 aria-label="Close search"
               >
                 <X className="w-5 h-5" />
@@ -662,7 +663,7 @@ export function Navbar() {
             <div className="mt-4 overflow-y-auto pr-1">
               {!searchQuery.trim() ? (
                 <div className="py-4">
-                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#252721]/55 mb-3">
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#F4F2ED]/55 mb-3">
                     Popular Winter Searches
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -682,7 +683,7 @@ export function Navbar() {
                           triggerHaptic('selection');
                           setSearchQuery(term);
                         }}
-                        className="anshe-btn anshe-tactile-ring px-4 py-2 rounded-full text-xs font-medium bg-[#F1EBDD] border border-[#252721]/12 text-[#252721] hover:border-[#657451] cursor-pointer"
+                        className="anshe-btn anshe-tactile-ring px-4 py-2 rounded-full text-xs font-medium bg-white/[0.06] border border-white/12 text-[#F4F2ED] hover:border-[#8FA86F] cursor-pointer"
                       >
                         {term}
                       </button>
@@ -691,25 +692,25 @@ export function Navbar() {
                 </div>
               ) : searchResults.length === 0 ? (
                 <div className="py-12 text-center">
-                  <p className="font-editorial text-2xl text-[#252721] mb-2">
+                  <p className="font-editorial text-2xl text-[#F4F2ED] mb-2">
                     No pieces found for "{searchQuery}"
                   </p>
-                  <p className="text-sm text-[#252721]/65 mb-5">
+                  <p className="text-sm text-[#F4F2ED]/65 mb-5">
                     Try searching by department (men, women, kids), silhouette,
                     or material (cashmere, leather, stainless steel).
                   </p>
                   <button
                     type="button"
                     onClick={() => navigateTo('shop', { resetFilters: true })}
-                    className="anshe-btn px-6 py-2.5 rounded-full bg-[#657451] text-[#FAF8F2] text-xs font-semibold tracking-[0.12em] uppercase cursor-pointer"
+                    className="anshe-btn px-6 py-2.5 rounded-full bg-[#F4F2ED] text-[#070709] text-xs font-bold tracking-[0.12em] uppercase cursor-pointer"
                   >
                     View All {products.length} Pieces
                   </button>
                 </div>
               ) : (
-                <div className="divide-y divide-[#252721]/8">
+                <div className="divide-y divide-white/8">
                   <div className="flex items-center justify-between gap-2 pb-2">
-                    <p className="text-xs text-[#252721]/60 tabular-nums">
+                    <p className="text-xs text-[#F4F2ED]/60 tabular-nums">
                       {searchResults.length > 36
                         ? `Showing top 36 of ${searchResults.length} results`
                         : `${searchResults.length} ${
@@ -720,7 +721,7 @@ export function Navbar() {
                       <button
                         type="button"
                         onClick={() => navigateTo('shop', { resetFilters: true })}
-                        className="text-xs font-semibold text-[#657451] hover:text-[#414C35] cursor-pointer"
+                        className="text-xs font-semibold text-[#8FA86F] hover:text-[#C5AA82] cursor-pointer"
                       >
                         Browse All {products.length} Pieces →
                       </button>
@@ -748,7 +749,7 @@ export function Navbar() {
                           },
                         });
                       }}
-                      className="w-full py-3 flex items-center gap-4 text-left hover:bg-[#252721]/5 rounded-xl px-2 transition-colors cursor-pointer"
+                      className="w-full py-3 flex items-center gap-4 text-left hover:bg-white/[0.05] rounded-xl px-2 transition-colors cursor-pointer"
                     >
                       <ProductImage
                         product={product}
@@ -756,14 +757,14 @@ export function Navbar() {
                         aspectClassName="aspect-square"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs text-[#252721]/55">
+                        <p className="text-xs text-[#F4F2ED]/55">
                           {product.styleCode} · {product.category} · {product.material}
                         </p>
-                        <p className="text-sm font-semibold text-[#252721] truncate">
+                        <p className="text-sm font-semibold text-[#F4F2ED] truncate">
                           {product.name}
                         </p>
                       </div>
-                      <span className="text-sm font-semibold text-[#252721] tabular-nums shrink-0">
+                      <span className="text-sm font-semibold text-[#F4F2ED] tabular-nums shrink-0">
                         {formatINR(product.price)}
                       </span>
                     </button>

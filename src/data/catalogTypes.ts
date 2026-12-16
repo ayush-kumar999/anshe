@@ -309,6 +309,12 @@ export const GENERATED_IMAGES = {
   luxuryFootwear: '/src/assets/images/luxury_winter_footwear_1797268904133.jpg',
   luxuryWatches: '/src/assets/images/luxury_winter_watches_1797268906084.jpg',
   cashmereAccessories: '/src/assets/images/cashmere_scarves_accessories_1797268905682.jpg',
+  campaignBrutalistMonolith: '/src/assets/images/campaign_brutalist_monolith_1797396998904.jpg',
+  campaignGlacialWool: '/src/assets/images/campaign_glacial_wool_1797397000222.jpg',
+  campaignObsidianLeather: '/src/assets/images/campaign_obsidian_leather_1797396999212.jpg',
+  campaignAlpineJunior: '/src/assets/images/campaign_alpine_junior_1797396999699.jpg',
+  campaignHorologySteel: '/src/assets/images/campaign_horology_steel_1797397000472.jpg',
+  macroMerinoWeave: '/src/assets/images/macro_merino_weave_1797397000544.jpg',
 } as const;
 
 export const DEPARTMENT_BANNERS: Record<

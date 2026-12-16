@@ -309,45 +309,45 @@ export function ProductSpotlightTransition() {
           aria-live="polite"
           aria-label={`Opening ${spotlightTransition.productName}`}
         >
-          {/* Blurred Deep Charcoal & Olive Backdrop */}
+          {/* Blurred Deep Obsidian Backdrop */}
           <div
             ref={backdropRef}
-            className="absolute inset-0 bg-[#252721]/80 backdrop-blur-md opacity-0"
+            className="absolute inset-0 bg-[#070709]/85 backdrop-blur-md opacity-0"
             aria-hidden="true"
           />
 
-          {/* Top Editorial Shutter (Warm Cream & Charcoal Frosted Glass) */}
+          {/* Top Editorial Shutter (Obsidian Slate Frosted Glass) */}
           <div
             ref={topShutterRef}
-            className="absolute inset-x-0 top-0 h-1/2 overflow-hidden border-b border-[#657451]/65 shadow-[0_14px_40px_rgba(0,0,0,0.28)]"
+            className="absolute inset-x-0 top-0 h-1/2 overflow-hidden border-b border-[#C5AA82]/35 shadow-[0_14px_40px_rgba(0,0,0,0.45)]"
             style={{
               background:
-                'linear-gradient(180deg, rgba(241,235,221,0.96) 0%, rgba(241,235,221,0.88) 45%, rgba(37,39,33,0.94) 100%)',
+                'linear-gradient(180deg, rgba(7,7,9,0.97) 0%, rgba(14,16,22,0.94) 100%)',
               backdropFilter: 'blur(18px)',
             }}
             aria-hidden="true"
           >
-            <div className="absolute inset-x-6 bottom-3 h-px bg-gradient-to-r from-transparent via-[#657451]/70 to-transparent" />
+            <div className="absolute inset-x-6 bottom-3 h-px bg-gradient-to-r from-transparent via-[#8FA86F]/60 to-transparent" />
           </div>
 
-          {/* Bottom Editorial Shutter (Deep Charcoal & Deep Olive) */}
+          {/* Bottom Editorial Shutter (Deep Obsidian & Charcoal) */}
           <div
             ref={bottomShutterRef}
-            className="absolute inset-x-0 bottom-0 h-1/2 overflow-hidden border-t border-[#657451]/65 shadow-[0_-14px_40px_rgba(0,0,0,0.34)]"
+            className="absolute inset-x-0 bottom-0 h-1/2 overflow-hidden border-t border-[#C5AA82]/35 shadow-[0_-14px_40px_rgba(0,0,0,0.48)]"
             style={{
               background:
-                'linear-gradient(0deg, rgba(37,39,33,0.98) 0%, rgba(65,76,53,0.92) 60%, rgba(37,39,33,0.94) 100%)',
+                'linear-gradient(0deg, rgba(7,7,9,0.98) 0%, rgba(16,18,24,0.94) 100%)',
               backdropFilter: 'blur(18px)',
             }}
             aria-hidden="true"
           >
-            <div className="absolute inset-x-6 top-3 h-px bg-gradient-to-r from-transparent via-[#B49A75]/55 to-transparent" />
+            <div className="absolute inset-x-6 top-3 h-px bg-gradient-to-r from-transparent via-[#C5AA82]/55 to-transparent" />
           </div>
 
           {/* Shared-Element Lifted Product Card */}
           <div
             ref={sharedCardRef}
-            className="fixed rounded-2xl overflow-hidden border border-[#657451]/70 shadow-[0_32px_72px_-16px_rgba(0,0,0,0.55)] bg-[#252721] pointer-events-none"
+            className="fixed rounded-2xl overflow-hidden border border-white/20 shadow-[0_32px_72px_-16px_rgba(0,0,0,0.7)] bg-[#0B0B0F] pointer-events-none"
             style={{
               left: originRect.left,
               top: originRect.top,
@@ -363,17 +363,17 @@ export function ProductSpotlightTransition() {
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#252721]/65 via-transparent to-[#414C35]/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#070709]/70 via-transparent to-black/20" />
           </div>
 
           {/* Step 2: Centered Mini Atelier Spotlight Title Card */}
           <div className="relative z-10 w-full h-full flex items-center justify-center px-6 pointer-events-none">
             <div
               ref={titleCardRef}
-              className="max-w-lg w-full text-center px-6 py-7 rounded-3xl border border-[#657451]/45 bg-[#252721]/62 backdrop-blur-xl shadow-[0_24px_60px_rgba(0,0,0,0.42)] opacity-0"
+              className="max-w-lg w-full text-center px-6 py-7 rounded-3xl border border-white/15 bg-[#0B0B0F]/82 backdrop-blur-xl shadow-[0_24px_60px_rgba(0,0,0,0.65)] opacity-0"
             >
-              <p className="text-[11px] font-semibold tracking-[0.24em] uppercase text-[#B49A75]">
-                ANSHE ARCHIVE // {spotlightTransition.category.toUpperCase()}
+              <p className="text-[11px] font-semibold tracking-[0.24em] uppercase text-[#C5AA82]">
+                ANSHE ARCHIVE · {spotlightTransition.category.toUpperCase()}
               </p>
               <h2 className="mt-2.5 font-editorial text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] font-semibold text-[#FAF8F2] text-balance">
                 {spotlightTransition.productName}
@@ -402,19 +402,19 @@ export function ProductSpotlightTransition() {
           />
           <div
             ref={reverseTopRef}
-            className="absolute inset-x-0 top-0 h-1/2 border-b border-[#657451]/55"
+            className="absolute inset-x-0 top-0 h-1/2 border-b border-[#C5AA82]/35"
             style={{
               background:
-                'linear-gradient(180deg, rgba(241,235,221,0.95) 0%, rgba(250,248,242,0.88) 100%)',
+                'linear-gradient(180deg, rgba(7,7,9,0.97) 0%, rgba(15,17,24,0.92) 100%)',
               backdropFilter: 'blur(16px)',
             }}
           />
           <div
             ref={reverseBottomRef}
-            className="absolute inset-x-0 bottom-0 h-1/2 border-t border-[#657451]/55"
+            className="absolute inset-x-0 bottom-0 h-1/2 border-t border-[#C5AA82]/35"
             style={{
               background:
-                'linear-gradient(0deg, rgba(37,39,33,0.94) 0%, rgba(65,76,53,0.88) 100%)',
+                'linear-gradient(0deg, rgba(7,7,9,0.97) 0%, rgba(15,17,24,0.92) 100%)',
               backdropFilter: 'blur(16px)',
             }}
           />

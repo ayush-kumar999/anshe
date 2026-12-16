@@ -178,7 +178,7 @@ export function FilterPanel({
     <div className="space-y-6">
       {/* Department */}
       <section>
-        <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#252721]/60 mb-2.5">
+        <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F4F2ED]/55 mb-2.5">
           Department
         </h3>
         <div className="grid grid-cols-2 gap-1.5">
@@ -199,8 +199,8 @@ export function FilterPanel({
                 }
                 className={`h-9 px-2.5 rounded-lg text-xs font-medium flex items-center justify-between transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#252721] text-[#FAF8F2]'
-                    : 'bg-[#F1EBDD] text-[#252721]/85 hover:bg-[#E4DCC7]'
+                    ? 'bg-[#F4F2ED] text-[#070709]'
+                    : 'bg-white/[0.06] text-[#F4F2ED]/85 hover:bg-white/[0.12]'
                 }`}
               >
                 <span>{dept}</span>
@@ -214,8 +214,8 @@ export function FilterPanel({
       </section>
 
       {/* Category */}
-      <section className="pt-4 border-t border-[#252721]/10">
-        <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#252721]/60 mb-2.5">
+      <section className="pt-4 border-t border-white/10">
+        <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F4F2ED]/55 mb-2.5">
           Category
         </h3>
         <div className="space-y-1">
@@ -236,14 +236,14 @@ export function FilterPanel({
                 }
                 className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#657451] text-[#FAF8F2] font-semibold'
-                    : 'text-[#252721]/85 hover:bg-[#252721]/6'
+                    ? 'bg-[#8FA86F] text-[#070709] font-semibold'
+                    : 'text-[#F4F2ED]/80 hover:bg-white/[0.06]'
                 }`}
               >
                 <span className="truncate">{cat}</span>
                 <span
                   className={`tabular-nums text-[11px] ${
-                    active ? 'text-[#FAF8F2]/85' : 'text-[#252721]/50'
+                    active ? 'text-[#070709]/80' : 'text-[#F4F2ED]/45'
                   }`}
                 >
                   {counts.categoryCounts[cat]}
@@ -255,20 +255,20 @@ export function FilterPanel({
       </section>
 
       {/* Price Dual-Range Slider */}
-      <section className="pt-4 border-t border-[#252721]/10">
+      <section className="pt-4 border-t border-white/10">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#252721]/60">
+          <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F4F2ED]/55">
             Price Range
           </h3>
-          <span className="text-xs font-medium text-[#252721] tabular-nums">
+          <span className="text-xs font-medium text-[#F4F2ED] tabular-nums">
             {formatINR(filters.priceRange[0])} – {formatINR(filters.priceRange[1])}
           </span>
         </div>
 
         <div className="relative h-7 flex items-center">
-          <div className="w-full h-1.5 bg-[#252721]/12 rounded-full relative">
+          <div className="w-full h-1.5 bg-white/15 rounded-full relative">
             <div
-              className="absolute h-full bg-[#657451] rounded-full"
+              className="absolute h-full bg-[#8FA86F] rounded-full"
               style={{
                 left: `${minPercent}%`,
                 right: `${100 - maxPercent}%`,
@@ -322,13 +322,13 @@ export function FilterPanel({
 
       {/* Size */}
       {activeSizeGroups.length > 0 && (
-        <section className="pt-4 border-t border-[#252721]/10 space-y-3">
-          <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#252721]/60">
+        <section className="pt-4 border-t border-white/10 space-y-3">
+          <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F4F2ED]/55">
             Size
           </h3>
           {activeSizeGroups.map((group) => (
             <div key={group.label} className="space-y-1.5">
-              <p className="text-[10px] font-semibold tracking-[0.12em] uppercase text-[#252721]/45">
+              <p className="text-[10px] font-semibold tracking-[0.12em] uppercase text-[#F4F2ED]/40">
                 {group.label}
               </p>
               <div className="grid grid-cols-3 gap-1.5">
@@ -349,8 +349,8 @@ export function FilterPanel({
                       }
                       className={`h-8 px-2 rounded-lg text-[11px] font-medium flex items-center justify-between transition-colors cursor-pointer ${
                         active
-                          ? 'bg-[#252721] text-[#FAF8F2]'
-                          : 'bg-[#F1EBDD] text-[#252721]/85 hover:bg-[#E4DCC7]'
+                          ? 'bg-[#F4F2ED] text-[#070709]'
+                          : 'bg-white/[0.06] text-[#F4F2ED]/85 hover:bg-white/[0.12]'
                       }`}
                     >
                       <span className="truncate">{sz}</span>
@@ -367,8 +367,8 @@ export function FilterPanel({
       )}
 
       {/* Colour */}
-      <section className="pt-4 border-t border-[#252721]/10">
-        <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#252721]/60 mb-2.5">
+      <section className="pt-4 border-t border-white/10">
+        <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F4F2ED]/55 mb-2.5">
           Colour
         </h3>
         <div className="grid grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-1">
@@ -390,13 +390,13 @@ export function FilterPanel({
                 title={col}
                 className={`h-9 px-2 rounded-lg text-[11px] flex items-center justify-between transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#657451] text-[#FAF8F2] font-medium'
-                    : 'bg-[#F1EBDD]/70 text-[#252721]/85 hover:bg-[#F1EBDD]'
+                    ? 'bg-[#8FA86F] text-[#070709] font-medium'
+                    : 'bg-white/[0.06] text-[#F4F2ED]/85 hover:bg-white/[0.12]'
                 }`}
               >
                 <span className="flex items-center gap-1.5 truncate">
                   <span
-                    className="w-3 h-3 rounded-full border border-[#252721]/25 shrink-0"
+                    className="w-3 h-3 rounded-full border border-white/25 shrink-0"
                     style={{ backgroundColor: COLOUR_HEX_MAP[col] }}
                   />
                   <span className="truncate">{col}</span>
@@ -411,8 +411,8 @@ export function FilterPanel({
       </section>
 
       {/* Fit */}
-      <section className="pt-4 border-t border-[#252721]/10">
-        <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#252721]/60 mb-2.5">
+      <section className="pt-4 border-t border-white/10">
+        <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F4F2ED]/55 mb-2.5">
           Fit
         </h3>
         <div className="flex flex-wrap gap-1.5">
@@ -433,8 +433,8 @@ export function FilterPanel({
                 }
                 className={`px-3 py-1.5 rounded-full text-xs transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#657451] text-[#FAF8F2] font-medium'
-                    : 'bg-[#F1EBDD] text-[#252721]/85 hover:bg-[#E4DCC7]'
+                    ? 'bg-[#8FA86F] text-[#070709] font-medium'
+                    : 'bg-white/[0.06] text-[#F4F2ED]/85 hover:bg-white/[0.12]'
                 }`}
               >
                 {fit} ({counts.fitCounts[fit]})
@@ -445,8 +445,8 @@ export function FilterPanel({
       </section>
 
       {/* Material */}
-      <section className="pt-4 border-t border-[#252721]/10">
-        <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#252721]/60 mb-2.5">
+      <section className="pt-4 border-t border-white/10">
+        <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F4F2ED]/55 mb-2.5">
           Material
         </h3>
         <div className="space-y-1 max-h-48 overflow-y-auto pr-1">
@@ -467,8 +467,8 @@ export function FilterPanel({
                 }
                 className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#657451] text-[#FAF8F2] font-semibold'
-                    : 'text-[#252721]/85 hover:bg-[#252721]/6'
+                    ? 'bg-[#8FA86F] text-[#070709] font-semibold'
+                    : 'text-[#F4F2ED]/80 hover:bg-white/[0.06]'
                 }`}
               >
                 <span>{mat}</span>
@@ -482,8 +482,8 @@ export function FilterPanel({
       </section>
 
       {/* Availability */}
-      <section className="pt-4 border-t border-[#252721]/10">
-        <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#252721]/60 mb-2.5">
+      <section className="pt-4 border-t border-white/10">
+        <h3 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F4F2ED]/55 mb-2.5">
           Availability
         </h3>
         <div className="space-y-1">
@@ -500,8 +500,8 @@ export function FilterPanel({
             }
             className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
               filters.availability.includes('in-stock')
-                ? 'bg-[#657451] text-[#FAF8F2] font-semibold'
-                : 'text-[#252721]/85 hover:bg-[#252721]/6'
+                ? 'bg-[#8FA86F] text-[#070709] font-semibold'
+                : 'text-[#F4F2ED]/80 hover:bg-white/[0.06]'
             }`}
           >
             <span>In Stock</span>
@@ -525,8 +525,8 @@ export function FilterPanel({
             }
             className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
               filters.availability.includes('out-of-stock')
-                ? 'bg-[#657451] text-[#FAF8F2] font-semibold'
-                : 'text-[#252721]/85 hover:bg-[#252721]/6'
+                ? 'bg-[#8FA86F] text-[#070709] font-semibold'
+                : 'text-[#F4F2ED]/80 hover:bg-white/[0.06]'
             }`}
           >
             <span>Out of Stock</span>
@@ -543,15 +543,15 @@ export function FilterPanel({
     <>
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-64 xl:w-72 shrink-0">
-        <div className="sticky top-22 bg-[#FAF8F2] border border-[#252721]/10 rounded-2xl p-5 max-h-[calc(100vh-7rem)] overflow-y-auto">
-          <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#252721]/10">
-            <h2 className="text-xs font-semibold tracking-[0.16em] uppercase text-[#252721]">
+        <div className="sticky top-22 bg-[#0E0F14] border border-white/10 rounded-2xl p-5 max-h-[calc(100vh-7rem)] overflow-y-auto text-[#F4F2ED]">
+          <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+            <h2 className="text-xs font-semibold tracking-[0.16em] uppercase text-[#F4F2ED]">
               FILTER
             </h2>
             <button
               type="button"
               onClick={onClearAll}
-              className="text-xs font-medium text-[#657451] hover:text-[#414C35] cursor-pointer"
+              className="text-xs font-medium text-[#8FA86F] hover:text-[#C5AA82] cursor-pointer"
             >
               Clear All
             </button>
@@ -569,23 +569,23 @@ export function FilterPanel({
           aria-label="Product Filters"
         >
           <div
-            className="fixed inset-0 bg-[#252721]/50"
+            className="fixed inset-0 bg-[#070709]/80"
             onClick={() => {
               playSound('panelClose');
               triggerHaptic('light');
               onMobileClose();
             }}
           />
-          <div className="relative anshe-glass-light rounded-t-3xl max-h-[86vh] flex flex-col">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#252721]/10">
+          <div className="relative anshe-glass-dark text-[#F4F2ED] rounded-t-3xl max-h-[88dvh] flex flex-col">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
               <div className="flex items-center gap-3">
-                <h2 className="text-xs font-semibold tracking-[0.16em] uppercase text-[#252721]">
+                <h2 className="text-xs font-semibold tracking-[0.16em] uppercase text-[#F4F2ED]">
                   FILTER
                 </h2>
                 <button
                   type="button"
                   onClick={onClearAll}
-                  className="text-xs font-medium text-[#657451] cursor-pointer"
+                  className="text-xs font-medium text-[#8FA86F] cursor-pointer"
                 >
                   Clear All
                 </button>
@@ -597,7 +597,7 @@ export function FilterPanel({
                   triggerHaptic('light');
                   onMobileClose();
                 }}
-                className="w-10 h-10 rounded-full flex items-center justify-center text-[#252721] hover:bg-[#252721]/8 cursor-pointer"
+                className="w-10 h-10 rounded-full flex items-center justify-center text-[#F4F2ED] hover:bg-white/10 cursor-pointer"
                 aria-label="Close filters"
               >
                 <X className="w-5 h-5" />
@@ -606,7 +606,7 @@ export function FilterPanel({
 
             <div className="p-5 overflow-y-auto flex-1">{filterBody}</div>
 
-            <div className="p-4 border-t border-[#252721]/10 bg-[#FAF8F2]/95 pb-safe">
+            <div className="p-4 border-t border-white/10 bg-[#0B0B0F]/95 pb-safe">
               <button
                 type="button"
                 onClick={() => {
@@ -614,7 +614,7 @@ export function FilterPanel({
                   triggerHaptic('transition');
                   onMobileClose();
                 }}
-                className="anshe-btn anshe-tactile-ring w-full h-12 rounded-full bg-[#657451] text-[#FAF8F2] text-xs font-semibold tracking-[0.14em] uppercase cursor-pointer"
+                className="anshe-btn anshe-tactile-ring w-full h-12 rounded-full bg-[#F4F2ED] hover:bg-[#C5AA82] text-[#070709] text-xs font-bold tracking-[0.14em] uppercase cursor-pointer"
               >
                 Apply Filters ({resultCount}{' '}
                 {resultCount === 1 ? 'Piece' : 'Pieces'})
